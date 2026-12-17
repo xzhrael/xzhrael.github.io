@@ -14,6 +14,9 @@ const locale = content[language];
 const project = getCaseProject(id);
 const copy = project.copy(language);
 const media = `${localUrl("en")}images/`;
+const hasTabs = project.previews.length > 1;
+const tabId = (index: number) => `case-tab-${id}-${index}`;
+const panelId = (index: number) => `case-panel-${id}-${index}`;
 ---
 
 <article class="frame case">
@@ -31,7 +34,7 @@ const media = `${localUrl("en")}images/`;
     </h1>
     <p>{copy.caseDescription}</p>
   </header>
-  <section aria-labelledby="case-preview" class="case-preview">
+  <section aria-labelledby="case-preview" class="case-preview" data-case-tabs>
     <div class="case-preview-heading">
       <h2 id="case-preview">{locale.projectPreview}</h2>
       {project.live && (
@@ -41,25 +44,45 @@ const media = `${localUrl("en")}images/`;
         </a>
       )}
     </div>
-    <div
-      class:list={[
-        "case-previews",
-        { "case-previews-multiple": project.previews.length > 1 },
-      ]}
-    >
+    {hasTabs && (
+      <div
+        aria-label={locale.projectPreview}
+        class="case-tablist"
+        role="tablist"
+      >
+        {project.previews.map(({ height, width }, index) => (
+          <button
+            aria-controls={panelId(index)}
+            aria-selected={index === 0 ? "true" : "false"}
+            class="case-tab"
+            id={tabId(index)}
+            role="tab"
+            tabindex={index === 0 ? 0 : -1}
+            type="button"
+          >
+            {height > width ? locale.mobileTab : locale.desktopTab}
+          </button>
+        ))}
+      </div>
+    )}
+    <div class="case-previews">
       {project.previews.map(({ image, width, height, alt }, index) => {
         const portrait = height > width;
         return (
           <figure
+            aria-labelledby={hasTabs ? tabId(index) : undefined}
             class:list={["case-capture", { "case-capture-portrait": portrait }]}
-            data-reveal
+            hidden={index > 0}
+            id={hasTabs ? panelId(index) : undefined}
+            role={hasTabs ? "tabpanel" : undefined}
+            tabindex={hasTabs ? 0 : undefined}
           >
             <img
               alt={alt[language]}
               decoding="async"
               fetchpriority={index === 0 ? "high" : undefined}
               height={height}
-              loading={index === 0 ? "eager" : "lazy"}
+              loading="eager"
               src={`${media}${image}`}
               width={width}
             />
@@ -85,3 +108,46 @@ const media = `${localUrl("en")}images/`;
     </a>
   </div>
 </article>
+<script is:inline>
+(() => {
+  for (const root of document.querySelectorAll("[data-case-tabs]")) {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+    if (tabs.length < 2 || tabs.length !== panels.length) {
+      continue;
+    }
+    const select = (index, moveFocus = false) => {
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[tabIndex].hidden = !active;
+      });
+      if (moveFocus) {
+        tabs[index].focus();
+      }
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        const { key } = event;
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) {
+          return;
+        }
+        event.preventDefault();
+        let next = index;
+        if (key === "ArrowRight") {
+          next = (index + 1) % tabs.length;
+        } else if (key === "ArrowLeft") {
+          next = (index - 1 + tabs.length) % tabs.length;
+        } else if (key === "Home") {
+          next = 0;
+        } else {
+          next = tabs.length - 1;
+        }
+        select(next, true);
+      });
+    });
+  }
+})();
+</script>

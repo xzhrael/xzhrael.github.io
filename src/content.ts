@@ -44,7 +44,6 @@ export const content = {
       "I build for the small screen.",
       "And everything wider, too.",
     ],
-    teaser: "Ravenfiles case study",
     statement: [
       ["A", "smaller", "screen", "changes"],
       ["what", "needs", "to come", "first."],
@@ -76,6 +75,8 @@ export const content = {
     openProject: (project: string) => `Open ${project}`,
     desktopView: "Desktop view",
     mobileView: "Mobile view",
+    desktopTab: "Desktop",
+    mobileTab: "Mobile",
     raven: {
       ravenlink:
         "A bio-link builder with drag-and-drop blocks, live theme previews, and link analytics.",
@@ -182,7 +183,6 @@ export const content = {
     talk: "バグスに連絡",
     menu: "メニュー",
     heroHeadline: ["小さな画面から考える。", "広い画面でも使いやすく。"],
-    teaser: "Ravenfilesの制作事例",
     statement: [
       ["画面が", "小さくなると、"],
       ["先に", "伝えるべき", "ことも", "変わる。"],
@@ -214,6 +214,8 @@ export const content = {
     openProject: (project: string) => `${project}を開く`,
     desktopView: "デスクトップ表示",
     mobileView: "モバイル表示",
+    desktopTab: "デスクトップ",
+    mobileTab: "モバイル",
     raven: {
       ravenlink:
         "ドラッグ＆ドロップで項目を並べ替え、テーマのプレビューやクリックの集計ができるプロフィールリンク作成ツール。",
