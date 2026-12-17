@@ -20,6 +20,20 @@ const { language } = Astro.props;
 const t = content[language];
 const caseUrl = localUrl(language, featuredProject.path);
 const media = `${localUrl("en")}images/`;
+const supportingWork = [
+  ...ravenProjects.map(({ title, repository }) => ({
+    title,
+    description: t.raven[repository],
+    href: `${profile.github}/${repository}`,
+    label: t.repository(title),
+  })),
+  {
+    title: pastifixProject.name,
+    description: t.pastifix.projectDescription,
+    href: localUrl(language, pastifixProject.path),
+    label: t.pastifix.readCase,
+  },
+];
 ---
 
 <section aria-labelledby="hero-name" class="hero">
@@ -80,7 +94,7 @@ const media = `${localUrl("en")}images/`;
   </div>
 </section>
 
-<section class="approach" data-scroll-scene="approach" id="approach">
+<section class="approach panel-reveal" data-scroll-scene="panel" id="approach">
   <div class="frame">
     <h2 class="section-title">{t.approach}</h2>
     <div class="approach-inner">
@@ -125,16 +139,16 @@ const media = `${localUrl("en")}images/`;
     </div>
   </article>
   <div class="raven-work">
-    {ravenProjects.map(({ title, repository }, index) => (
+    {supportingWork.map(({ title, description, href, label }, index) => (
       <article class="raven-entry" data-scroll-scene>
         <div aria-hidden="true" class="raven-visual">
           <span class="raven-number">0{index + 1}</span>
           <span class="raven-title">{title}</span>
         </div>
         <h3>{title}</h3>
-        <p>{t.raven[repository]}</p>
-        <a class="action" href={`${profile.github}/${repository}`}>
-          {t.repository(title)}
+        <p>{description}</p>
+        <a class="action" href={href}>
+          {label}
           <span aria-hidden="true">↗</span>
         </a>
       </article>
@@ -142,25 +156,6 @@ const media = `${localUrl("en")}images/`;
   </div>
   <section class="more-work">
     <h3>{t.moreWork}</h3>
-    <article class="secondary-project" data-scroll-scene>
-      <div class="secondary-image">
-        <img
-          alt={t.pastifix.projectImageAlt}
-          decoding="async"
-          height={pastifixProject.imageHeight}
-          loading="lazy"
-          src={`${media}${pastifixProject.image}`}
-          width="780"
-        >
-      </div>
-      <div>
-        <h4>{pastifixProject.name}</h4>
-        <p>{t.pastifix.projectDescription}</p>
-        <a class="action" href={localUrl(language, pastifixProject.path)}>
-          {t.pastifix.readCase}<span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </article>
     {t.projects.map(({ title, stack, text }) => (
       <div class="work-row">
         <h4>{title}</h4>
@@ -171,7 +166,7 @@ const media = `${localUrl("en")}images/`;
   </section>
 </section>
 
-<section class="about" data-dark-backdrop data-scroll-scene id="about">
+<section class="about panel-reveal" data-scroll-scene="panel" id="about">
   <div class="frame about-inner">
     <div>
       <p class="folio">
@@ -204,5 +199,18 @@ const media = `${localUrl("en")}images/`;
       </div>
       <figcaption>{t.photoCaption}</figcaption>
     </figure>
+  </div>
+</section>
+
+<section
+  aria-labelledby="contact-intro"
+  class="contact-bridge"
+  data-scroll-scene
+>
+  <div class="frame">
+    <h2 class="section-title" id="contact-intro">{t.contactHeading}</h2>
+    <a class="action" href="#contact"
+      >{t.talk}<span aria-hidden="true">↓</span></a
+    >
   </div>
 </section>

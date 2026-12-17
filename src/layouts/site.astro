@@ -60,7 +60,10 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     <header class="site-header frame">
       <a class="wordmark" href={home}>
         <span class="visually-hidden" lang="en">Bagus Surya Mahendra</span>
-        <span aria-hidden="true">b<span class="accent">.</span></span>
+        <span aria-hidden="true"
+          ><span class="wordmark-letter">b</span
+          ><span class="accent">.</span></span
+        >
       </a>
       <div class="header-actions">
         <a class="header-contact" href="#contact"
@@ -91,15 +94,13 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
         </details>
       </div>
     </header>
+    <span aria-hidden="true" class="wordmark-blend">
+      <span>b<span class="wordmark-spacer">.</span></span>
+    </span>
     <main id="main">
       <slot />
     </main>
-    <footer
-      class="contact-footer"
-      data-dark-backdrop
-      data-scroll-scene
-      id="contact"
-    >
+    <footer class="contact-footer" data-scroll-scene id="contact">
       <div class="frame footer-top">
         <nav aria-label={t.contact}>
           <a href={profile.github}>GitHub</a>
@@ -113,7 +114,7 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       <div>
         <div class="frame footer-contact">
           <div>
-            <h2>{t.contactHeading}</h2>
+            <h2>{t.contact}</h2>
             <p>{t.contactNote}</p>
           </div>
           <a class="contact-email" href={`mailto:${profile.email}`}
@@ -182,7 +183,6 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     const stage = hero?.querySelector<HTMLElement>(".hero-stage");
     const teaser = hero?.querySelector<HTMLElement>(".teaser-slot");
     const masthead = hero?.querySelector<HTMLElement>(".hero-masthead");
-    const logo = document.querySelector(".site-header .wordmark");
     hero?.classList.add("has-scroll-motion");
     let frame = 0;
 
@@ -200,62 +200,34 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       const openness = 1 - (1 - progress) ** 2;
       const widthFraction = stageBox.width < 660 ? 0.9 : 0.8;
       const margin = stageBox.height * 0.035;
-      const nameBottom = masthead.offsetHeight + margin;
-      const belowName = Math.max(1, stageBox.height - nameBottom - margin * 2);
+      const aboveName = Math.max(
+        1,
+        stageBox.height - masthead.offsetHeight - margin * 3
+      );
       const targetWidth = Math.min(
         stageBox.width * widthFraction,
-        (belowName * 16) / 9
+        (aboveName * 16) / 9
       );
       const shiftX =
         stageBox.left + stageBox.width / 2 - (slotBox.left + slotBox.width / 2);
       const shiftY =
         stageBox.top +
-        nameBottom +
         margin +
-        belowName / 2 -
+        aboveName / 2 -
         (slotBox.top + slotBox.height / 2);
 
       hero.style.setProperty("--hero-open", String(openness));
       hero.style.setProperty("--teaser-x", `${shiftX}px`);
       hero.style.setProperty("--teaser-y", `${shiftY}px`);
-      hero.style.setProperty(
-        "--masthead-lift",
-        `${stageBox.height - nameBottom}px`
-      );
+      hero.style.setProperty("--masthead-lift", `${margin}px`);
       hero.style.setProperty(
         "--teaser-scale",
         String(Math.max(0, targetWidth / slotBox.width - 1))
       );
     }
 
-    function updateLogo() {
-      if (!logo) {
-        return;
-      }
-
-      const { left, top, width, height } = logo.getBoundingClientRect();
-      const x = left + width / 2;
-      const y = top + height / 2;
-      const name = masthead?.getBoundingClientRect();
-      const stageTop = stage?.getBoundingClientRect().top ?? 0;
-      const overName =
-        name &&
-        x >= name.left &&
-        x <= name.right &&
-        y >= Math.max(name.top, stageTop) &&
-        y <= name.bottom;
-      const backdrop = document
-        .elementsFromPoint(x, y)
-        .find((element) => !element.closest(".site-header"));
-      logo.toggleAttribute(
-        "data-over-dark",
-        Boolean(overName || backdrop?.closest("[data-dark-backdrop]"))
-      );
-    }
-
     function updateScenes() {
       frame = 0;
-      updateLogo();
       if (reducedMotion.matches) {
         return;
       }
@@ -270,7 +242,11 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
             : 0.5;
           return Math.max(0, Math.min(1, (0.89 - midpoint) / 0.53));
         }
-        const value = (viewport - top) / (viewport + height);
+        const revealDistance =
+          scene.dataset.scrollScene === "panel"
+            ? viewport * 0.74
+            : viewport + height;
+        const value = (viewport - top) / revealDistance;
         return Math.max(0, Math.min(1, value));
       });
 
@@ -290,7 +266,7 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       }
     }
 
-    if (scenes.length || logo) {
+    if (scenes.length) {
       window.addEventListener("scroll", scheduleScenes, { passive: true });
       window.addEventListener("resize", scheduleScenes);
       window.addEventListener("pageshow", scheduleScenes);

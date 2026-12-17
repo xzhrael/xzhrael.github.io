@@ -142,7 +142,8 @@ a:active {
   text-decoration-style: double;
 }
 
-.site-header .wordmark {
+.wordmark,
+.wordmark-blend {
   font-family: var(--font-latin);
   font-size: 2.45rem;
   font-weight: 900;
@@ -154,12 +155,33 @@ a:active {
   color: var(--accent);
 }
 
-.site-header:not(:has(.site-menu[open])) .wordmark[data-over-dark] {
-  color: #d5d5d5;
+.wordmark-blend {
+  display: none;
 }
 
-.site-header:not(:has(.site-menu[open])) .wordmark[data-over-dark] .accent {
-  color: #edb09d;
+@supports (mix-blend-mode: difference) {
+  @media (forced-colors: none) {
+    .wordmark-letter {
+      color: transparent;
+    }
+
+    .wordmark-blend {
+      position: fixed;
+      inset: 0 auto auto var(--hero-gutter);
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      min-width: 44px;
+      height: var(--header-height);
+      color: #c4c4c4;
+      pointer-events: none;
+      mix-blend-mode: difference;
+    }
+
+    .wordmark-spacer {
+      visibility: hidden;
+    }
+  }
 }
 
 .header-actions,
@@ -440,16 +462,11 @@ html[lang="ja"] .section-title {
   white-space: nowrap;
 }
 
-@supports (background-clip: text) {
-  .masthead-cut {
+@supports (-webkit-text-stroke: 1px currentColor) {
+  .masthead-outline {
     color: transparent;
-    background: linear-gradient(
-      148deg,
-      var(--wordmark-ink) 0 52%,
-      var(--wordmark-mark) 52% 61%,
-      var(--wordmark-ink) 61%
-    );
-    background-clip: text;
+    -webkit-text-stroke: clamp(1px, 0.2vw, 4px) var(--wordmark-ink);
+    paint-order: stroke fill;
   }
 }
 
