@@ -247,8 +247,13 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
 
     function updateScenes() {
       frame = 0;
+      const aboutTargeted = location.hash === "#about";
       for (const panel of panels) {
-        panel.classList.toggle("has-panel-motion", !reducedMotion.matches);
+        const openOnArrival = aboutTargeted && panel.id === "about";
+        panel.classList.toggle(
+          "has-panel-motion",
+          !(reducedMotion.matches || openOnArrival)
+        );
       }
 
       if (reducedMotion.matches) {
@@ -288,6 +293,7 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     if (scenes.length || panels.length) {
       window.addEventListener("scroll", scheduleScenes, { passive: true });
       window.addEventListener("resize", scheduleScenes);
+      window.addEventListener("hashchange", scheduleScenes);
       window.addEventListener("pageshow", scheduleScenes);
       reducedMotion.addEventListener("change", scheduleScenes);
       document.fonts.ready.then(scheduleScenes);

@@ -105,6 +105,18 @@ body:has(.hero) {
   background: transparent;
 }
 
+.about:target {
+  min-block-size: calc(100dvh + 2px);
+  padding-block-start: clamp(var(--header-height), 8vw, 7rem);
+  scroll-margin-block-start: calc(-1 * var(--header-height) - 1px);
+}
+
+@media (min-width: 63rem) {
+  .about:target {
+    padding-block-start: clamp(3rem, 4.5vw, 5rem);
+  }
+}
+
 .panel-title {
   padding-block-end: 0.08em;
   overflow: clip;
@@ -166,60 +178,22 @@ body:has(.hero) {
   color: var(--muted);
 }
 
-.diagram-sheet {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 17rem;
-  padding: clamp(1rem, 3vw, 3rem);
-  overflow: clip;
-  background: var(--rust);
-  isolation: isolate;
-}
-
-.diagram-phone {
-  width: min(100%, 15rem);
-  padding: 0.75rem;
-  color: var(--paper);
-  background: var(--ink);
-  border: 2px solid var(--paper);
-  border-radius: 1rem;
-}
-
-.diagram-phone ol {
-  display: grid;
-  gap: 0.45rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.diagram-phone li {
-  display: grid;
-  place-items: center;
-  min-height: 3rem;
-  padding: 0.45rem;
-  font-size: 0.85rem;
-  text-align: center;
-  border: 1px solid var(--night-rule);
-}
-
-.diagram-phone li:last-child {
-  min-height: 2.2rem;
-  font-weight: 800;
-  color: var(--ink);
-  background: var(--paper);
-}
-
-.diagram-mark {
-  position: absolute;
-  inset: auto 0.07em 0.05em auto;
-  z-index: -1;
-  font-size: clamp(4rem, 11vw, 10rem);
+.approach-wordmark {
+  justify-self: end;
+  padding-inline-end: 0.12em;
+  font-family: var(--font-latin);
+  font-size: clamp(2.75rem, 10vw, 8rem);
   font-weight: 900;
-  line-height: 0.9;
-  color: #edb09d;
-  letter-spacing: -0.12em;
+  line-height: 0.84;
+  letter-spacing: -0.075em;
+}
+
+.approach-wordmark > span {
+  display: block;
+}
+
+.approach-wordmark > span:last-child {
+  padding-inline-start: 0.9em;
 }
 
 .raven-work {
@@ -349,6 +323,12 @@ body:has(.hero) {
     align-items: start;
   }
 
+  .approach-wordmark {
+    justify-self: center;
+    margin-block-start: 0.12em;
+    font-size: clamp(4rem, 9.5vw, 10rem);
+  }
+
   .raven-work {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -450,7 +430,6 @@ body:has(.hero) {
     transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 2.25rem));
   }
 
-  .diagram-phone,
   .project-plate img,
   .raven-number {
     transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 4rem));

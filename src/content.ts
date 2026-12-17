@@ -49,12 +49,6 @@ export const content = {
       ["what", "needs", "to come", "first."],
     ],
     approach: "What I work on",
-    diagram: "Ravenfiles tool flow",
-    diagramSteps: [
-      "Choose a tool",
-      "Select a local file",
-      "Download the result",
-    ],
     focus: [
       {
         title: "Responsive interfaces",
@@ -188,12 +182,6 @@ export const content = {
       ["先に", "伝えるべき", "ことも", "変わる。"],
     ],
     approach: "取り組んでいること",
-    diagram: "Ravenfilesの操作の流れ",
-    diagramSteps: [
-      "ツールを選ぶ",
-      "端末内のファイルを選ぶ",
-      "結果をダウンロードする",
-    ],
     focus: [
       {
         title: "レスポンシブUI",

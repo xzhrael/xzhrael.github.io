@@ -98,22 +98,16 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
           </details>
         ))}
       </div>
-      <figure
-        class="diagram"
+      <div
+        aria-hidden="true"
+        class="approach-wordmark"
         data-panel-item
-        data-scroll-scene
+        lang="en"
         style="--panel-delay: 400ms;"
       >
-        <div class="diagram-sheet">
-          <div class="diagram-phone">
-            <ol>
-              {t.diagramSteps.map((step) => <li>{step}</li>)}
-            </ol>
-          </div>
-          <p aria-hidden="true" class="diagram-mark">R/F</p>
-        </div>
-        <figcaption>{t.diagram}<span>{featuredProject.name}</span></figcaption>
-      </figure>
+        <span>Front</span>
+        <span>end<span class="accent">.</span></span>
+      </div>
     </div>
   </div>
 </section>
