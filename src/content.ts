@@ -12,6 +12,17 @@ export const featuredProject = {
   repository: "https://github.com/xzhrael/ravenfiles",
   live: "https://xzhrael.github.io/ravenfiles/",
   stack: "JavaScript · Web Workers · WebAssembly",
+  image: "ravenfiles-mobile.webp",
+  imageHeight: 1360,
+};
+
+export const pastifixProject = {
+  name: "PastiFIX",
+  path: "work/pastifix/",
+  repository: "https://github.com/xzhrael/PastiFIX",
+  stack: "Laravel · JavaScript",
+  image: "pastifix-mobile.webp",
+  imageHeight: 1440,
 };
 
 export const ravenProjects = [
@@ -29,6 +40,9 @@ export const content = {
       "How Ravenfiles makes file editing and conversion available in the browser, with processing on the device.",
     contact: "Contact",
     contactHeading: "Have a role in mind?",
+    contactNote:
+      "I’m looking for a junior software engineering role. If my work fits your team, send me an email.",
+    backToTop: "Back to top",
     talk: "Talk to Bagus",
     menu: "Menu",
     heroHeadline: [
@@ -36,7 +50,10 @@ export const content = {
       "And everything wider, too.",
     ],
     teaser: "Ravenfiles case study",
-    statement: ["A smaller screen changes", "what needs to come first."],
+    statement: [
+      ["A", "smaller", "screen", "changes"],
+      ["what", "needs", "to come", "first."],
+    ],
     approach: "What I work on",
     diagram: "Ravenfiles tool flow",
     diagramSteps: [
@@ -87,6 +104,27 @@ export const content = {
     navLabel: "Main navigation",
     photoAlt: "Portrait of Bagus Surya Mahendra",
     photoCaption: "Bagus Surya Mahendra",
+    pastifix: {
+      caseDescription:
+        "My work on the mobile interface of PastiFIX, a construction and repair services marketplace project.",
+      projectDescription:
+        "A web marketplace project for construction and repair services. I built mobile layouts for service information and booking.",
+      projectImageAlt: "PastiFIX homepage on a phone",
+      projectImageCaption: "PastiFIX homepage · Mobile viewport",
+      projectRole: "Mobile frontend",
+      readCase: "Read the PastiFIX case study",
+      source: "View PastiFIX on GitHub",
+      sections: [
+        {
+          heading: "What the site does",
+          text: "The landing page introduces available construction and repair services and points visitors toward booking.",
+        },
+        {
+          heading: "My contribution",
+          text: "I built responsive frontend layouts to help visitors scan service information and find the booking action on a small screen.",
+        },
+      ],
+    },
     projectDescription:
       "A browser-based toolkit for PDFs, images, audio, video, and archives. The interface helps people find a tool, configure it, and download the result. File processing stays on the device.",
     projectImageAlt:
@@ -140,11 +178,17 @@ export const content = {
       "Ravenfilesは、ファイルの編集や変換をブラウザで行うツールです。処理は利用者の端末内で行います。",
     contact: "お問い合わせ",
     contactHeading: "採用についてのお問い合わせ",
+    contactNote:
+      "ジュニアソフトウェアエンジニアの仕事を探しています。制作実績にご関心を持っていただけましたら、メールでご連絡ください。",
+    backToTop: "ページの先頭に戻る",
     talk: "バグスに連絡",
     menu: "メニュー",
     heroHeadline: ["小さな画面から考える。", "広い画面でも使いやすく。"],
     teaser: "Ravenfilesの制作事例",
-    statement: ["画面が小さくなると、", "先に伝えるべきことも変わる。"],
+    statement: [
+      ["画面が", "小さくなると、"],
+      ["先に", "伝えるべき", "ことも", "変わる。"],
+    ],
     approach: "取り組んでいること",
     diagram: "Ravenfilesの操作の流れ",
     diagramSteps: [
@@ -195,6 +239,27 @@ export const content = {
     navLabel: "メインナビゲーション",
     photoAlt: "バグス・スルヤ・マヘンドラのプロフィール写真",
     photoCaption: "バグス・スルヤ・マヘンドラ",
+    pastifix: {
+      caseDescription:
+        "建設・修理サービスのマッチングサイト「PastiFIX」で担当したモバイル向けUIを紹介します。",
+      projectDescription:
+        "建設・修理サービスのマッチングサイトです。サービス紹介と予約への案内を表示するモバイル向けレイアウトを担当しました。",
+      projectImageAlt: "スマートフォンで表示したPastiFIXのトップページ",
+      projectImageCaption: "PastiFIXのトップページ・モバイル表示",
+      projectRole: "モバイル向けフロントエンド",
+      readCase: "PastiFIXの制作詳細を読む",
+      source: "GitHubでPastiFIXを見る",
+      sections: [
+        {
+          heading: "サイトの概要",
+          text: "トップページでは建設や修理のサービスを紹介し、予約へ案内します。",
+        },
+        {
+          heading: "担当したこと",
+          text: "小さな画面でもサービス情報と予約への案内を見つけやすいよう、レスポンシブなレイアウトを実装しました。",
+        },
+      ],
+    },
     projectDescription:
       "PDF、画像、音声、動画、アーカイブを扱うブラウザ用ツールです。ツールの選択から設定、ダウンロードまで進められ、ファイルの処理は端末内で行います。",
     projectImageAlt: "よく使う操作とツール一覧が並んだRavenfilesのモバイル画面",

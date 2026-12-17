@@ -4,10 +4,12 @@ import {
   content,
   featuredProject,
   localUrl,
+  pastifixProject,
   profile,
   ravenProjects,
 } from "../content";
 import "../styles/home.css";
+import Masthead from "./masthead.astro";
 import ProjectPlate from "./project-plate.astro";
 
 interface Props {
@@ -47,25 +49,38 @@ const media = `${localUrl("en")}images/`;
         </a>
       </div>
     </div>
-    <p class="hero-masthead" lang="en">
-      Bagus Surya<span aria-hidden="true" class="accent">.</span>
-    </p>
+    <div class="hero-masthead"><Masthead /></div>
   </div>
 </section>
 
-<section aria-labelledby="statement" class="statement" data-scroll-scene>
+<section
+  aria-labelledby="statement"
+  class="statement"
+  data-scroll-scene="statement"
+>
   <div class="frame statement-inner">
     <p class="folio">
       <span aria-hidden="true" class="folio-mark"></span>{t.role}
     </p>
     <h2 id="statement">
-      <span>{t.statement[0]}</span>
-      <span>{t.statement[1]}</span>
+      {t.statement.map((words, line) => (
+        <span class="statement-line">
+          {words.map((word, index) => (
+            <span
+              class="statement-word"
+              style={`--word-index:${line * 4 + index}`}
+            >
+              {word}
+              {language === "en" && index < words.length - 1 ? "\u00a0" : ""}
+            </span>
+          ))}
+        </span>
+      ))}
     </h2>
   </div>
 </section>
 
-<section class="approach" id="approach">
+<section class="approach" data-scroll-scene="approach" id="approach">
   <div class="frame">
     <h2 class="section-title">{t.approach}</h2>
     <div class="approach-inner">
@@ -95,7 +110,7 @@ const media = `${localUrl("en")}images/`;
   </div>
 </section>
 
-<section class="frame work" id="work">
+<section class="frame work" data-scroll-scene id="work">
   <h2 class="section-title">{t.work}</h2>
   <article class="project" data-scroll-scene>
     <ProjectPlate language={language} />
@@ -127,6 +142,25 @@ const media = `${localUrl("en")}images/`;
   </div>
   <section class="more-work">
     <h3>{t.moreWork}</h3>
+    <article class="secondary-project" data-scroll-scene>
+      <div class="secondary-image">
+        <img
+          alt={t.pastifix.projectImageAlt}
+          decoding="async"
+          height={pastifixProject.imageHeight}
+          loading="lazy"
+          src={`${media}${pastifixProject.image}`}
+          width="780"
+        >
+      </div>
+      <div>
+        <h4>{pastifixProject.name}</h4>
+        <p>{t.pastifix.projectDescription}</p>
+        <a class="action" href={localUrl(language, pastifixProject.path)}>
+          {t.pastifix.readCase}<span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
     {t.projects.map(({ title, stack, text }) => (
       <div class="work-row">
         <h4>{title}</h4>
@@ -137,7 +171,7 @@ const media = `${localUrl("en")}images/`;
   </section>
 </section>
 
-<section class="about" id="about">
+<section class="about" data-dark-backdrop data-scroll-scene id="about">
   <div class="frame about-inner">
     <div>
       <p class="folio">

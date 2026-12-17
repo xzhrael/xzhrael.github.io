@@ -1,6 +1,13 @@
 ---
+import Masthead from "../components/masthead.astro";
 import type { Language } from "../content";
-import { content, featuredProject, localUrl, profile } from "../content";
+import {
+  content,
+  featuredProject,
+  localUrl,
+  pastifixProject,
+  profile,
+} from "../content";
 import "../styles/global.css";
 
 interface Props {
@@ -11,8 +18,11 @@ interface Props {
 const { language, page = "" } = Astro.props;
 const t = content[language];
 const home = localUrl(language);
-const title = page ? featuredProject.name : "Bagus Surya Mahendra";
-const description = page ? t.caseDescription : t.homeDescription;
+const secondary = page === pastifixProject.path;
+const project = secondary ? pastifixProject : featuredProject;
+const pageContent = secondary ? t.pastifix : t;
+const title = page ? project.name : "Bagus Surya Mahendra";
+const description = page ? pageContent.caseDescription : t.homeDescription;
 const alternates = [
   { language: "en" as const, label: "English" },
   { language: "ja" as const, label: "日本語" },
@@ -45,7 +55,7 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       rel="stylesheet"
     >
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header frame">
       <a class="wordmark" href={home}>
@@ -84,22 +94,33 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     <main id="main">
       <slot />
     </main>
-    <footer id="contact">
-      <div class="frame contact">
-        <p class="folio">
-          <span aria-hidden="true" class="folio-mark"></span>{t.contact}
-        </p>
-        <h2>{t.contactHeading}</h2>
-        <a class="contact-email" href={`mailto:${profile.email}`}
-          >{profile.email}</a
-        >
-        <div class="footer-bottom">
-          <span lang="en">Bagus Surya Mahendra</span>
-          <nav aria-label={t.contact}>
-            <a href={profile.github}>GitHub</a>
-            <a href={profile.linkedIn}>LinkedIn</a>
-          </nav>
+    <footer
+      class="contact-footer"
+      data-dark-backdrop
+      data-scroll-scene
+      id="contact"
+    >
+      <div class="frame footer-top">
+        <nav aria-label={t.contact}>
+          <a href={profile.github}>GitHub</a>
+          <a href={profile.linkedIn}>LinkedIn</a>
+        </nav>
+        <a class="back-to-top" href="#top">
+          <span class="visually-hidden">{t.backToTop}</span
+          ><span aria-hidden="true">↑</span>
+        </a>
+      </div>
+      <div>
+        <div class="frame footer-contact">
+          <div>
+            <h2>{t.contactHeading}</h2>
+            <p>{t.contactNote}</p>
+          </div>
+          <a class="contact-email" href={`mailto:${profile.email}`}
+            >{profile.email}</a
+          >
         </div>
+        <div class="footer-masthead"><Masthead /></div>
       </div>
     </footer>
     <script>
@@ -160,11 +181,13 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     const hero = document.querySelector<HTMLElement>(".hero");
     const stage = hero?.querySelector<HTMLElement>(".hero-stage");
     const teaser = hero?.querySelector<HTMLElement>(".teaser-slot");
+    const masthead = hero?.querySelector<HTMLElement>(".hero-masthead");
+    const logo = document.querySelector(".site-header .wordmark");
     hero?.classList.add("has-scroll-motion");
     let frame = 0;
 
     function updateHero() {
-      if (!(hero && stage && teaser)) {
+      if (!(hero && stage && teaser && masthead)) {
         return;
       }
 
@@ -176,48 +199,98 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       const progress = Math.min(1, distance / (travel * 0.72));
       const openness = 1 - (1 - progress) ** 2;
       const widthFraction = stageBox.width < 660 ? 0.9 : 0.8;
+      const margin = stageBox.height * 0.035;
+      const nameBottom = masthead.offsetHeight + margin;
+      const belowName = Math.max(1, stageBox.height - nameBottom - margin * 2);
       const targetWidth = Math.min(
         stageBox.width * widthFraction,
-        stageBox.height * 1.42
+        (belowName * 16) / 9
       );
       const shiftX =
         stageBox.left + stageBox.width / 2 - (slotBox.left + slotBox.width / 2);
       const shiftY =
         stageBox.top +
-        stageBox.height * 0.5 -
+        nameBottom +
+        margin +
+        belowName / 2 -
         (slotBox.top + slotBox.height / 2);
 
       hero.style.setProperty("--hero-open", String(openness));
       hero.style.setProperty("--teaser-x", `${shiftX}px`);
       hero.style.setProperty("--teaser-y", `${shiftY}px`);
       hero.style.setProperty(
+        "--masthead-lift",
+        `${stageBox.height - nameBottom}px`
+      );
+      hero.style.setProperty(
         "--teaser-scale",
         String(Math.max(0, targetWidth / slotBox.width - 1))
       );
     }
 
+    function updateLogo() {
+      if (!logo) {
+        return;
+      }
+
+      const { left, top, width, height } = logo.getBoundingClientRect();
+      const x = left + width / 2;
+      const y = top + height / 2;
+      const name = masthead?.getBoundingClientRect();
+      const stageTop = stage?.getBoundingClientRect().top ?? 0;
+      const overName =
+        name &&
+        x >= name.left &&
+        x <= name.right &&
+        y >= Math.max(name.top, stageTop) &&
+        y <= name.bottom;
+      const backdrop = document
+        .elementsFromPoint(x, y)
+        .find((element) => !element.closest(".site-header"));
+      logo.toggleAttribute(
+        "data-over-dark",
+        Boolean(overName || backdrop?.closest("[data-dark-backdrop]"))
+      );
+    }
+
     function updateScenes() {
       frame = 0;
+      updateLogo();
+      if (reducedMotion.matches) {
+        return;
+      }
+
       const viewport = window.innerHeight;
       const progress = scenes.map((scene) => {
         const { top, height } = scene.getBoundingClientRect();
+        if (scene.dataset.scrollScene === "statement") {
+          const quote = scene.querySelector("h2")?.getBoundingClientRect();
+          const midpoint = quote
+            ? (quote.top + quote.height / 2) / viewport
+            : 0.5;
+          return Math.max(0, Math.min(1, (0.89 - midpoint) / 0.53));
+        }
         const value = (viewport - top) / (viewport + height);
         return Math.max(0, Math.min(1, value));
       });
 
       updateHero();
       for (const [index, scene] of scenes.entries()) {
-        scene.style.setProperty("--scroll-progress", String(progress[index]));
+        const property =
+          scene.dataset.scrollScene === "statement"
+            ? "--quote-progress"
+            : "--scroll-progress";
+        scene.style.setProperty(property, String(progress[index]));
       }
     }
 
     function scheduleScenes() {
-      if (!(frame || reducedMotion.matches)) {
+      if (!frame) {
         frame = requestAnimationFrame(updateScenes);
       }
     }
 
-    if (scenes.length) {
+    if (scenes.length || logo) {
       window.addEventListener("scroll", scheduleScenes, { passive: true });
       window.addEventListener("resize", scheduleScenes);
       window.addEventListener("pageshow", scheduleScenes);

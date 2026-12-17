@@ -58,7 +58,7 @@
   color: var(--paper);
   text-decoration: none;
   background: #302622;
-  border-radius: 0.3rem;
+  border-radius: 0.2rem;
   isolation: isolate;
 }
 
@@ -101,16 +101,12 @@
 }
 
 .hero-masthead {
+  position: relative;
+  z-index: 2;
   justify-self: center;
   max-width: 100%;
   overflow: clip;
-  font-family: var(--font-latin);
-  font-size: min(15.15vw, 25rem);
-  font-weight: 900;
-  line-height: 0.82;
-  text-transform: uppercase;
-  letter-spacing: -0.095em;
-  white-space: nowrap;
+  pointer-events: none;
 }
 
 body:has(.hero) {
@@ -131,12 +127,17 @@ body:has(.hero) {
   letter-spacing: -0.07em;
 }
 
-.statement h2 span {
+.statement-line {
   display: block;
 }
 
-.statement h2 span + span {
-  color: var(--accent);
+.statement-word {
+  display: inline-block;
+}
+
+.statement-line:last-child {
+  --quote-ink: var(--accent);
+  color: var(--quote-ink);
 }
 
 :where(html[lang="ja"]) .statement h2 {
@@ -146,7 +147,16 @@ body:has(.hero) {
 }
 
 .approach {
+  position: relative;
   padding-block: clamp(3rem, 7vw, 8rem);
+  isolation: isolate;
+}
+
+.approach::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
   background: #e6ded1;
 }
 
@@ -320,6 +330,33 @@ body:has(.hero) {
   font-size: 1.2rem;
 }
 
+.secondary-project {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.secondary-project h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1.2rem;
+}
+
+.secondary-image {
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  background: #302622;
+}
+
+.secondary-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .work-row {
   display: grid;
   gap: 0.4rem 1rem;
@@ -365,8 +402,9 @@ body:has(.hero) {
     width: clamp(15rem, 23vw, 34rem);
   }
 
-  .hero-masthead {
-    font-size: min(15.8vw, 28rem);
+  .secondary-project {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.5rem;
   }
 
   .approach-inner {
@@ -400,6 +438,7 @@ body:has(.hero) {
   }
 
   .has-scroll-motion .hero-teaser {
+    border-radius: calc(0.2rem - var(--hero-open, 0) * 0.1rem);
     transform: translate(
         calc(var(--teaser-x, 0px) * var(--hero-open, 0)),
         calc(var(--teaser-y, 0px) * var(--hero-open, 0))
@@ -412,17 +451,66 @@ body:has(.hero) {
   }
 
   .has-scroll-motion .hero-masthead {
-    transform: translateY(calc(var(--hero-open, 0) * 18svh));
+    transform: translateY(
+      calc(-1 * var(--hero-open, 0) * var(--masthead-lift, 0px))
+    );
   }
 
-  .statement h2 span + span {
-    transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 2.5rem));
+  .statement-word {
+    --word-reveal: clamp(
+      0,
+      calc(var(--quote-progress, 1) * 10 - var(--word-index)),
+      1
+    );
+    color: color-mix(
+      in srgb,
+      var(--muted),
+      var(--quote-ink, var(--ink)) calc(var(--word-reveal) * 100%)
+    );
+    transform: translateY(calc((1 - var(--word-reveal)) * 0.24em));
+  }
+
+  .approach::before {
+    clip-path: inset(
+      0 calc(clamp(0, 1 - var(--scroll-progress, 0.5) * 2.8, 1) * 11%) 0
+    );
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .focus-list {
+      interpolate-size: allow-keywords;
+    }
+
+    /* biome-ignore lint/suspicious/useBaseline: Unsupported browsers use native disclosures. */
+    .focus-list details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 350ms var(--stagger-ease),
+        content-visibility 350ms allow-discrete;
+    }
+
+    /* biome-ignore lint/suspicious/useBaseline: Unsupported browsers use native disclosures. */
+    .focus-list details[open]::details-content {
+      block-size: auto;
+      transition-duration: 400ms;
+    }
+  }
+
+  .work > .section-title,
+  .about .section-title {
+    transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 2.25rem));
   }
 
   .diagram-phone,
   .project-plate img,
   .raven-number {
     transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 4rem));
+  }
+
+  .secondary-image img {
+    transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 1rem))
+      scale(1.15);
   }
 
   .about-photo img {

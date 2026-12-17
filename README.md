@@ -1,6 +1,6 @@
 # Bagus Surya Mahendra · Portfolio
 
-A bilingual portfolio for Bagus Surya Mahendra. English is at `/`, Japanese is at `/ja/`, and each version has a Ravenfiles case study.
+A bilingual portfolio for Bagus Surya Mahendra. English is at `/`, Japanese is at `/ja/`, and each version includes a featured Ravenfiles case study and a PastiFIX case study.
 
 ## Local preview
 

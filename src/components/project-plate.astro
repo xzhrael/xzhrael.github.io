@@ -1,31 +1,39 @@
 ---
 import type { Language } from "../content";
-import { content, featuredProject, localUrl } from "../content";
+import {
+  content,
+  featuredProject,
+  localUrl,
+  pastifixProject,
+} from "../content";
 
 interface Props {
   language: Language;
+  secondary?: boolean;
 }
 
-const { language } = Astro.props;
-const t = content[language];
-const screenshot = `${localUrl("en")}images/ravenfiles-mobile.webp`;
+const { language, secondary = false } = Astro.props;
+const locale = content[language];
+const t = secondary ? locale.pastifix : locale;
+const project = secondary ? pastifixProject : featuredProject;
+const screenshot = `${localUrl("en")}images/${project.image}`;
 ---
 
 <figure class="project-figure">
-  <div class="project-plate" data-reveal>
+  <div class="project-plate" data-dark-backdrop data-reveal>
     <p class="project-masthead">
-      {featuredProject.name}<span aria-hidden="true">.</span>
+      {project.name}<span aria-hidden="true">.</span>
     </p>
     <img
       alt={t.projectImageAlt}
       decoding="async"
-      height="1360"
+      height={project.imageHeight}
       loading="lazy"
       src={screenshot}
       width="780"
     >
   </div>
   <figcaption>
-    {t.projectImageCaption}<span>{featuredProject.stack}</span>
+    {t.projectImageCaption}<span>{project.stack}</span>
   </figcaption>
 </figure>

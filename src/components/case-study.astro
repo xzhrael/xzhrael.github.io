@@ -1,19 +1,27 @@
 ---
 import type { Language } from "../content";
-import { content, featuredProject, localUrl } from "../content";
+import {
+  content,
+  featuredProject,
+  localUrl,
+  pastifixProject,
+} from "../content";
 import ProjectPlate from "./project-plate.astro";
 
 interface Props {
   language: Language;
+  secondary?: boolean;
 }
 
-const { language } = Astro.props;
-const t = content[language];
+const { language, secondary = false } = Astro.props;
+const locale = content[language];
+const t = secondary ? locale.pastifix : locale;
+const project = secondary ? pastifixProject : featuredProject;
 ---
 
 <article class="frame case">
   <a class="back-link" href={`${localUrl(language)}#work`}
-    ><span aria-hidden="true">←</span>{t.back}</a
+    ><span aria-hidden="true">←</span>{locale.back}</a
   >
   <header class="case-header">
     <p class="folio">
@@ -21,14 +29,12 @@ const t = content[language];
     </p>
     <h1 class="case-name t-stagger is-shown">
       <span class="t-stagger-line"
-        >{featuredProject.name}<span aria-hidden="true" class="accent"
-          >.</span
-        ></span
+        >{project.name}<span aria-hidden="true" class="accent">.</span></span
       >
     </h1>
     <p>{t.caseDescription}</p>
   </header>
-  <ProjectPlate language={language} />
+  <ProjectPlate language={language} secondary={secondary} />
   <div class="case-body">
     {t.sections.map(({ heading, text }) => (
       <section>
@@ -37,10 +43,13 @@ const t = content[language];
       </section>
     ))}
     <div class="case-links">
-      <a class="action" href={featuredProject.live}
-        >{t.viewLive}<span aria-hidden="true">↗</span></a
-      >
-      <a class="action" href={featuredProject.repository}
+      {!secondary && (
+        <a class="action" href={featuredProject.live}>
+          {locale.viewLive}
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      <a class="action" href={project.repository}
         >{t.source}<span aria-hidden="true">↗</span></a
       >
     </div>
