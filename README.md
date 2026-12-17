@@ -15,8 +15,6 @@ The shared text lives in `src/content.ts`, and the per-project case copy and pre
 
 ## Publish to GitHub Pages
 
-Publishing is manual so the private preview can be reviewed first. The Pages workflow uses the repository name as the deployment subpath. For this private repository, enable GitHub Actions as the Pages source if the account plan supports private repository publishing, then run the **GitHub Pages** workflow.
-
-If the plan requires a public repository for Pages, keep this repository private. Build with `PAGES_BASE` set to the public deployment repository’s subpath and publish only the contents of `dist/` from that repository.
+Publishing is manual so changes can be reviewed before they go live. This public repository deploys with GitHub Actions as the Pages source: run the **GitHub Pages** workflow from the Actions tab, or dispatch it after pushing. The workflow uses the repository name as the deployment subpath and deploys `dist/` to GitHub Pages.
 
 The published portfolio includes the supplied public contact links and email. It does not contain the CV PDF or phone number.
