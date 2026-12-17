@@ -1,0 +1,89 @@
+---
+import type { Language } from "../content";
+import { content, localUrl } from "../content";
+import ProjectPlate from "./project-plate.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const t = content[language];
+const photo = `${localUrl("en")}images/bagus-surya.webp`;
+---
+
+<section aria-labelledby="hero-name" class="frame hero">
+  <div class="hero-meta">
+    <p class="folio">
+      <span aria-hidden="true" class="folio-mark"></span>{t.role}
+    </p>
+    <p>{t.location}</p>
+  </div>
+  <h1 class="hero-name t-stagger is-shown" id="hero-name" lang="en">
+    <span class="t-stagger-line">{t.name[0]}</span>
+    <span class="t-stagger-line t-stagger-line--2"
+      >{t.name[1]}<span aria-hidden="true" class="accent">.</span></span
+    >
+  </h1>
+  <div class="hero-intro">
+    <p>{t.heroDescription}</p>
+    <a class="action" href="#work"
+      >{t.workLink}<span aria-hidden="true">↓</span></a
+    >
+  </div>
+  <figure class="portrait-figure">
+    <div class="portrait-plate">
+      <img
+        alt={t.photoAlt}
+        fetchpriority="high"
+        height="1250"
+        src={photo}
+        width="933"
+      >
+      <span aria-hidden="true" class="portrait-type">B<span>.</span></span>
+    </div>
+    <figcaption>{t.photoCaption}<span>{t.location}</span></figcaption>
+  </figure>
+</section>
+
+<section class="frame work" id="work">
+  <p class="folio">
+    <span aria-hidden="true" class="folio-mark"></span>01 / {t.work}
+  </p>
+  <h2 class="section-title">{t.work}</h2>
+  <article class="project">
+    <ProjectPlate language={language} />
+    <div class="project-copy">
+      <h3>PastiFIX</h3>
+      <div>
+        <p>{t.projectDescription}</p>
+        <a class="action" href={localUrl(language, "work/pastifix/")}
+          >{t.readCase}<span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="about" id="about">
+  <div class="frame about-inner">
+    <div>
+      <p class="folio">
+        <span aria-hidden="true" class="folio-mark"></span>02 / {t.about}
+      </p>
+      <h2 class="section-title">{t.about}</h2>
+      <p class="about-copy">{t.aboutText}</p>
+    </div>
+    <ul class="experience">
+      {t.experience.map(({ date, employer, role }) => (
+        <li>
+          <span class="experience-date">{date}</span>
+          <div>
+            <strong>{employer}</strong>
+            <span>{role}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

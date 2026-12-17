@@ -1,0 +1,41 @@
+---
+import type { Language } from "../content";
+import { content, localUrl, profile } from "../content";
+import ProjectPlate from "./project-plate.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const t = content[language];
+---
+
+<article class="frame case">
+  <a class="back-link" href={`${localUrl(language)}#work`}
+    ><span aria-hidden="true">←</span>{t.back}</a
+  >
+  <header class="case-header">
+    <p class="folio">
+      <span aria-hidden="true" class="folio-mark"></span>{t.projectRole}
+    </p>
+    <h1 class="case-name t-stagger is-shown">
+      <span class="t-stagger-line"
+        >PastiFIX<span aria-hidden="true" class="accent">.</span></span
+      >
+    </h1>
+    <p>{t.caseDescription}</p>
+  </header>
+  <ProjectPlate language={language} />
+  <div class="case-body">
+    {t.sections.map(({ heading, text }) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+      </section>
+    ))}
+    <a class="action" href={profile.project}
+      >{t.source}<span aria-hidden="true">↗</span></a
+    >
+  </div>
+</article>

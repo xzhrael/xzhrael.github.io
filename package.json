@@ -1,0 +1,22 @@
+{
+  "name": "portofolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "check": "astro check && npm run lint",
+    "dev": "astro dev",
+    "lint": "ultracite check",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.11",
+    "typescript": "6.0.3",
+    "ultracite": "8.3.2"
+  }
+}

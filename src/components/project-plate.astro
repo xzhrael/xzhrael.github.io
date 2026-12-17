@@ -1,0 +1,29 @@
+---
+import type { Language } from "../content";
+import { content, localUrl } from "../content";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const t = content[language];
+const screenshot = `${localUrl("en")}images/pastifix-mobile.webp`;
+---
+
+<figure class="project-figure">
+  <div class="project-plate" data-reveal>
+    <p class="project-masthead">PastiFIX<span aria-hidden="true">.</span></p>
+    <img
+      alt={t.projectImageAlt}
+      decoding="async"
+      height="1440"
+      loading="lazy"
+      src={screenshot}
+      width="780"
+    >
+  </div>
+  <figcaption>
+    {t.projectImageCaption}<span>Laravel · JavaScript</span>
+  </figcaption>
+</figure>

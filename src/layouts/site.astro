@@ -1,0 +1,123 @@
+---
+import type { Language } from "../content";
+import { content, localUrl, profile } from "../content";
+import "../styles/global.css";
+
+interface Props {
+  language: Language;
+  page?: string;
+}
+
+const { language, page = "" } = Astro.props;
+const t = content[language];
+const home = localUrl(language);
+const title = page ? "PastiFIX" : "Bagus Surya Mahendra";
+const description = page ? t.caseDescription : t.homeDescription;
+const alternates = [
+  { language: "en" as const, label: "English" },
+  { language: "ja" as const, label: "日本語" },
+];
+const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>{title} | {page ? "Bagus Surya Mahendra" : t.role}</title>
+    <meta content={description} name="description">
+    <meta content="#f2ede4" name="theme-color">
+    <link href={`${localUrl("en")}favicon.svg`} rel="icon" type="image/svg+xml">
+    {canonical && <link href={canonical} rel="canonical" />}
+    {Astro.site &&
+      alternates.map(({ language: locale }) => (
+        <link
+          href={new URL(localUrl(locale, page), Astro.site)}
+          hreflang={locale}
+          rel="alternate"
+        />
+      ))}
+    <link href="https://api.fontshare.com" rel="preconnect">
+    <link crossorigin href="https://cdn.fontshare.com" rel="preconnect">
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header frame">
+      <a class="wordmark" href={home}>
+        <span class="visually-hidden" lang="en">Bagus Surya Mahendra</span>
+        <span aria-hidden="true">b<span class="accent">.</span></span>
+      </a>
+      <nav aria-label={t.navLabel} class="site-nav">
+        <a href={`${home}#work`}>{t.work}</a>
+        <a href={`${home}#about`}>{t.about}</a>
+        <a href="#contact">{t.contact}</a>
+      </nav>
+      <nav aria-label={t.language} class="languages">
+        {alternates.map(({ language: locale, label }) => (
+          <a
+            aria-current={locale === language ? "page" : undefined}
+            href={localUrl(locale, page)}
+            hreflang={locale}
+            lang={locale}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer id="contact">
+      <div class="frame contact">
+        <p class="folio">
+          <span aria-hidden="true" class="folio-mark"></span>{t.contact}
+        </p>
+        <h2>{t.contactHeading}</h2>
+        <a class="contact-email" href={`mailto:${profile.email}`}
+          >{profile.email}</a
+        >
+        <div class="footer-bottom">
+          <span lang="en">Bagus Surya Mahendra</span>
+          <nav aria-label={t.contact}>
+            <a href={profile.github}>GitHub</a>
+            <a href={profile.linkedIn}>LinkedIn</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+    <script>
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!reducedMotion.matches) {
+      for (const block of document.querySelectorAll(".t-stagger")) {
+        block.classList.remove("is-shown");
+        void block.getBoundingClientRect();
+        block.classList.add("is-shown");
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.18 }
+        );
+
+        for (const plate of document.querySelectorAll("[data-reveal]")) {
+          observer.observe(plate);
+        }
+      }
+    }
+    </script>
+  </body>
+</html>
