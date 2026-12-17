@@ -1,6 +1,6 @@
 ---
 import type { Language } from "../content";
-import { content, localUrl, profile } from "../content";
+import { content, featuredProject, localUrl, profile } from "../content";
 import "../styles/global.css";
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 const { language, page = "" } = Astro.props;
 const t = content[language];
 const home = localUrl(language);
-const title = page ? "PastiFIX" : "Bagus Surya Mahendra";
+const title = page ? featuredProject.name : "Bagus Surya Mahendra";
 const description = page ? t.caseDescription : t.homeDescription;
 const alternates = [
   { language: "en" as const, label: "English" },
@@ -157,20 +157,55 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     const scenes = [
       ...document.querySelectorAll<HTMLElement>("[data-scroll-scene]"),
     ];
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const stage = hero?.querySelector<HTMLElement>(".hero-stage");
+    const teaser = hero?.querySelector<HTMLElement>(".teaser-slot");
+    hero?.classList.add("has-scroll-motion");
     let frame = 0;
+
+    function updateHero() {
+      if (!(hero && stage && teaser)) {
+        return;
+      }
+
+      const sceneBox = hero.getBoundingClientRect();
+      const stageBox = stage.getBoundingClientRect();
+      const slotBox = teaser.getBoundingClientRect();
+      const travel = Math.max(1, sceneBox.height - stageBox.height);
+      const distance = Math.max(0, stageBox.top - sceneBox.top);
+      const progress = Math.min(1, distance / (travel * 0.72));
+      const openness = 1 - (1 - progress) ** 2;
+      const widthFraction = stageBox.width < 660 ? 0.9 : 0.8;
+      const targetWidth = Math.min(
+        stageBox.width * widthFraction,
+        stageBox.height * 1.42
+      );
+      const shiftX =
+        stageBox.left + stageBox.width / 2 - (slotBox.left + slotBox.width / 2);
+      const shiftY =
+        stageBox.top +
+        stageBox.height * 0.5 -
+        (slotBox.top + slotBox.height / 2);
+
+      hero.style.setProperty("--hero-open", String(openness));
+      hero.style.setProperty("--teaser-x", `${shiftX}px`);
+      hero.style.setProperty("--teaser-y", `${shiftY}px`);
+      hero.style.setProperty(
+        "--teaser-scale",
+        String(Math.max(0, targetWidth / slotBox.width - 1))
+      );
+    }
 
     function updateScenes() {
       frame = 0;
       const viewport = window.innerHeight;
       const progress = scenes.map((scene) => {
         const { top, height } = scene.getBoundingClientRect();
-        const value =
-          scene.dataset.scrollScene === "hero"
-            ? -top / height
-            : (viewport - top) / (viewport + height);
+        const value = (viewport - top) / (viewport + height);
         return Math.max(0, Math.min(1, value));
       });
 
+      updateHero();
       for (const [index, scene] of scenes.entries()) {
         scene.style.setProperty("--scroll-progress", String(progress[index]));
       }

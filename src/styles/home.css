@@ -1,4 +1,4 @@
-.hero {
+.hero-stage {
   display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
@@ -43,11 +43,16 @@
   padding-block: clamp(1.65rem, 5vh, 4rem) 1.1rem;
 }
 
+.teaser-slot {
+  width: min(79%, 22rem);
+  aspect-ratio: 16 / 9;
+}
+
 .hero-teaser {
   position: relative;
   display: grid;
   align-items: end;
-  width: min(100%, 22rem);
+  width: 100%;
   aspect-ratio: 16 / 9;
   overflow: clip;
   color: var(--paper);
@@ -59,11 +64,11 @@
 
 .hero-teaser img {
   position: absolute;
-  inset: 0 7% 0 auto;
+  inset: 0;
   z-index: -2;
-  width: 40%;
+  width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .hero-teaser::after {
@@ -71,26 +76,11 @@
   inset: 0;
   z-index: -1;
   content: "";
-  background: linear-gradient(transparent 22%, rgb(0 0 0 / 90%) 95%);
+  background: linear-gradient(transparent 53%, rgb(0 0 0 / 85%) 100%);
 }
 
 .hero-teaser:focus-visible {
   outline-color: var(--ink);
-}
-
-.teaser-title {
-  position: absolute;
-  inset: 50% auto auto 8%;
-  font-family: var(--font-latin);
-  font-size: clamp(1.75rem, 3vw, 3.7rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.08em;
-  transform: translateY(-50%);
-}
-
-.teaser-title span {
-  color: #edb09d;
 }
 
 .teaser-label {
@@ -290,11 +280,6 @@ body:has(.hero) {
   background: var(--rust);
 }
 
-.raven-entry:nth-child(3) .raven-visual {
-  color: var(--ink);
-  background: #e6ded1;
-}
-
 .raven-title {
   font-size: clamp(1.8rem, 4.3vw, 4.6rem);
   font-weight: 850;
@@ -372,11 +357,11 @@ body:has(.hero) {
 }
 
 @media (min-width: 41rem) {
-  .hero {
-    min-height: calc(100svh - clamp(4.5rem, 12svh, 7rem));
+  .hero-stage {
+    min-height: calc(100svh - var(--header-height));
   }
 
-  .hero-teaser {
+  .teaser-slot {
     width: clamp(15rem, 23vw, 34rem);
   }
 
@@ -390,7 +375,7 @@ body:has(.hero) {
   }
 
   .raven-work {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .work-row {
@@ -402,14 +387,32 @@ body:has(.hero) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-teaser {
-    transform: translateY(calc(var(--scroll-progress, 0) * 8rem))
-      scale(calc(1 + var(--scroll-progress, 0) * 0.28));
-    transform-origin: right bottom;
+  .hero.has-scroll-motion::after {
+    display: block;
+    height: 68svh;
+    content: "";
   }
 
-  .hero-masthead {
-    transform: translateY(calc(var(--scroll-progress, 0) * -3.5rem));
+  .has-scroll-motion .hero-stage {
+    position: sticky;
+    inset-block-start: var(--header-height);
+    overflow: clip;
+  }
+
+  .has-scroll-motion .hero-teaser {
+    transform: translate(
+        calc(var(--teaser-x, 0px) * var(--hero-open, 0)),
+        calc(var(--teaser-y, 0px) * var(--hero-open, 0))
+      )
+      scale(calc(1 + var(--teaser-scale, 0) * var(--hero-open, 0)));
+  }
+
+  .has-scroll-motion .hero-intro {
+    transform: translateY(calc(var(--hero-open, 0) * -31svh));
+  }
+
+  .has-scroll-motion .hero-masthead {
+    transform: translateY(calc(var(--hero-open, 0) * 18svh));
   }
 
   .statement h2 span + span {
@@ -419,7 +422,7 @@ body:has(.hero) {
   .diagram-phone,
   .project-plate img,
   .raven-number {
-    transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 2.2rem));
+    transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 4rem));
   }
 
   .about-photo img {

@@ -1,6 +1,12 @@
 ---
 import type { Language } from "../content";
-import { content, localUrl, profile, ravenProjects } from "../content";
+import {
+  content,
+  featuredProject,
+  localUrl,
+  profile,
+  ravenProjects,
+} from "../content";
 import "../styles/home.css";
 import ProjectPlate from "./project-plate.astro";
 
@@ -10,38 +16,41 @@ interface Props {
 
 const { language } = Astro.props;
 const t = content[language];
-const caseUrl = localUrl(language, "work/pastifix/");
+const caseUrl = localUrl(language, featuredProject.path);
 const media = `${localUrl("en")}images/`;
 ---
 
-<section aria-labelledby="hero-name" class="hero" data-scroll-scene="hero">
-  <div class="frame hero-intro">
-    <h1 class="t-stagger is-shown" id="hero-name">
-      <strong class="t-stagger-line">{t.heroHeadline[0]}</strong>
-      <span class="t-stagger-line t-stagger-line--2">{t.heroHeadline[1]}</span>
-    </h1>
-    <p>{t.heroDescription}</p>
+<section aria-labelledby="hero-name" class="hero">
+  <div class="hero-stage">
+    <div class="frame hero-intro">
+      <h1 class="t-stagger is-shown" id="hero-name">
+        <strong class="t-stagger-line">{t.heroHeadline[0]}</strong>
+        <span class="t-stagger-line t-stagger-line--2"
+          >{t.heroHeadline[1]}</span
+        >
+      </h1>
+      <p>{t.heroDescription}</p>
+    </div>
+    <div class="frame hero-media">
+      <div class="teaser-slot">
+        <a class="hero-teaser" href={caseUrl}>
+          <img
+            alt=""
+            fetchpriority="high"
+            height="720"
+            src={`${media}ravenfiles-desktop.webp`}
+            width="1280"
+          >
+          <span class="teaser-label"
+            >{t.teaser}<span aria-hidden="true">↗</span></span
+          >
+        </a>
+      </div>
+    </div>
+    <p class="hero-masthead" lang="en">
+      Bagus Surya<span aria-hidden="true" class="accent">.</span>
+    </p>
   </div>
-  <div class="frame hero-media">
-    <a class="hero-teaser" href={caseUrl}>
-      <img
-        alt=""
-        fetchpriority="high"
-        height="1440"
-        src={`${media}pastifix-mobile.webp`}
-        width="780"
-      >
-      <span aria-hidden="true" class="teaser-title"
-        >PastiFIX<span>.</span></span
-      >
-      <span class="teaser-label"
-        >{t.teaser}<span aria-hidden="true">↗</span></span
-      >
-    </a>
-  </div>
-  <p class="hero-masthead" lang="en">
-    Bagus Surya<span aria-hidden="true" class="accent">.</span>
-  </p>
 </section>
 
 <section aria-labelledby="statement" class="statement" data-scroll-scene>
@@ -78,9 +87,9 @@ const media = `${localUrl("en")}images/`;
               {t.diagramSteps.map((step) => <li>{step}</li>)}
             </ol>
           </div>
-          <p aria-hidden="true" class="diagram-mark">P/F</p>
+          <p aria-hidden="true" class="diagram-mark">R/F</p>
         </div>
-        <figcaption>{t.diagram}<span>PastiFIX</span></figcaption>
+        <figcaption>{t.diagram}<span>{featuredProject.name}</span></figcaption>
       </figure>
     </div>
   </div>
@@ -91,7 +100,7 @@ const media = `${localUrl("en")}images/`;
   <article class="project" data-scroll-scene>
     <ProjectPlate language={language} />
     <div class="project-copy">
-      <h3>PastiFIX</h3>
+      <h3>{featuredProject.name}</h3>
       <div>
         <p>{t.projectDescription}</p>
         <a class="action" href={caseUrl}

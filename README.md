@@ -1,6 +1,6 @@
 # Bagus Surya Mahendra · Portfolio
 
-A bilingual portfolio for Bagus Surya Mahendra. English is at `/`, Japanese is at `/ja/`, and each version has a PastiFIX case study.
+A bilingual portfolio for Bagus Surya Mahendra. English is at `/`, Japanese is at `/ja/`, and each version has a Ravenfiles case study.
 
 ## Local preview
 
@@ -11,7 +11,7 @@ npm run dev
 
 `npm run check` checks the Astro project and runs Ultracite. `npm run build` writes the static site to `dist/`.
 
-The shared text lives in `src/content.ts`. The profile image is an optimized, metadata-free copy of the supplied portrait. The PastiFIX image is a mobile capture of the original project’s landing template and assets.
+The shared text lives in `src/content.ts`. The profile image is an optimized, metadata-free copy of the supplied portrait. The Ravenfiles images are desktop and mobile captures of the live toolkit.
 
 ## Publish to GitHub Pages
 

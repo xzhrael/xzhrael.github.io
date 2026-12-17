@@ -1,6 +1,6 @@
 ---
 import type { Language } from "../content";
-import { content, localUrl } from "../content";
+import { content, featuredProject, localUrl } from "../content";
 
 interface Props {
   language: Language;
@@ -8,22 +8,24 @@ interface Props {
 
 const { language } = Astro.props;
 const t = content[language];
-const screenshot = `${localUrl("en")}images/pastifix-mobile.webp`;
+const screenshot = `${localUrl("en")}images/ravenfiles-mobile.webp`;
 ---
 
 <figure class="project-figure">
   <div class="project-plate" data-reveal>
-    <p class="project-masthead">PastiFIX<span aria-hidden="true">.</span></p>
+    <p class="project-masthead">
+      {featuredProject.name}<span aria-hidden="true">.</span>
+    </p>
     <img
       alt={t.projectImageAlt}
       decoding="async"
-      height="1440"
+      height="1360"
       loading="lazy"
       src={screenshot}
       width="780"
     >
   </div>
   <figcaption>
-    {t.projectImageCaption}<span>Laravel · JavaScript</span>
+    {t.projectImageCaption}<span>{featuredProject.stack}</span>
   </figcaption>
 </figure>
