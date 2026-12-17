@@ -147,8 +147,27 @@ body:has(.hero) {
 }
 
 .approach {
+  --panel-surface: #e6ded1;
   padding-block: clamp(3rem, 7vw, 8rem);
-  background: #e6ded1;
+  background: transparent;
+}
+
+.panel-reveal {
+  position: relative;
+  isolation: isolate;
+}
+
+.panel-reveal::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: var(--panel-surface, var(--paper));
+}
+
+.about.panel-reveal {
+  --panel-surface: var(--ink);
+  background: transparent;
 }
 
 .approach-inner {
@@ -449,12 +468,26 @@ body:has(.hero) {
   }
 
   .panel-reveal {
-    clip-path: inset(
-      0 0 calc(100% - max(2px, var(--scroll-progress, 1) * 100%)) 0
-    );
+    --panel-open: clamp(0, calc(var(--scroll-progress, 1) / 0.7), 1);
+    --panel-title: clamp(0, calc((var(--scroll-progress, 1) - 0.35) * 3.2), 1);
+    --panel-copy: clamp(0, calc((var(--scroll-progress, 1) - 0.52) * 3.2), 1);
   }
 
-  .panel-reveal:focus-within {
+  .panel-reveal::before {
+    clip-path: inset(0 0 calc(100% - max(2px, var(--panel-open) * 100%)) 0);
+  }
+
+  .panel-reveal .section-title {
+    opacity: var(--panel-title);
+    transform: translateY(calc((1 - var(--panel-title)) * 1.4rem));
+  }
+
+  .panel-reveal :where(.approach-inner, .about-inner) {
+    opacity: var(--panel-copy);
+    transform: translateY(calc((1 - var(--panel-copy)) * 1.8rem));
+  }
+
+  .panel-reveal:focus-within::before {
     clip-path: none;
   }
 
@@ -480,7 +513,6 @@ body:has(.hero) {
   }
 
   .work > .section-title,
-  .about .section-title,
   .contact-bridge .section-title {
     transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 2.25rem));
   }
@@ -494,5 +526,11 @@ body:has(.hero) {
   .about-photo img {
     transform: translateY(calc((0.5 - var(--scroll-progress, 0.5)) * 3rem))
       scale(1.15);
+  }
+
+  .panel-reveal:focus-within .section-title,
+  .panel-reveal:focus-within :where(.approach-inner, .about-inner) {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -25,11 +25,6 @@ export const pastifixProject = {
   imageHeight: 1440,
 };
 
-export const ravenProjects = [
-  { title: "Ravenlink", repository: "ravenlink" },
-  { title: "RavenCard", repository: "ravencard" },
-] as const;
-
 export const content = {
   en: {
     about: "About",
@@ -77,6 +72,10 @@ export const content = {
     ],
     moreWork: "More projects",
     repository: (project: string) => `${project} on GitHub`,
+    projectPreview: "Project preview",
+    openProject: (project: string) => `Open ${project}`,
+    desktopView: "Desktop view",
+    mobileView: "Mobile view",
     raven: {
       ravenlink:
         "A bio-link builder with drag-and-drop blocks, live theme previews, and link analytics.",
@@ -132,7 +131,6 @@ export const content = {
     projectImageCaption: "Ravenfiles tool catalog · Mobile viewport",
     projectRole: "Browser-based file toolkit",
     readCase: "Read the Ravenfiles case study",
-    viewLive: "Open Ravenfiles",
     role: "Junior Software Engineer",
     sections: [
       {
@@ -212,6 +210,10 @@ export const content = {
     ],
     moreWork: "その他の制作実績",
     repository: (project: string) => `GitHubで${project}を見る`,
+    projectPreview: "画面プレビュー",
+    openProject: (project: string) => `${project}を開く`,
+    desktopView: "デスクトップ表示",
+    mobileView: "モバイル表示",
     raven: {
       ravenlink:
         "ドラッグ＆ドロップで項目を並べ替え、テーマのプレビューやクリックの集計ができるプロフィールリンク作成ツール。",
@@ -266,7 +268,6 @@ export const content = {
     projectImageCaption: "Ravenfilesのツール一覧・モバイル表示",
     projectRole: "ブラウザで使えるファイルツール",
     readCase: "Ravenfilesの制作詳細を読む",
-    viewLive: "Ravenfilesを開く",
     role: "ジュニアソフトウェアエンジニア",
     sections: [
       {

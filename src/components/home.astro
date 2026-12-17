@@ -1,13 +1,7 @@
 ---
 import type { Language } from "../content";
-import {
-  content,
-  featuredProject,
-  localUrl,
-  pastifixProject,
-  profile,
-  ravenProjects,
-} from "../content";
+import { content, featuredProject, localUrl } from "../content";
+import { casePath, getCaseProject } from "../project-cases";
 import "../styles/home.css";
 import Masthead from "./masthead.astro";
 import ProjectPlate from "./project-plate.astro";
@@ -20,20 +14,18 @@ const { language } = Astro.props;
 const t = content[language];
 const caseUrl = localUrl(language, featuredProject.path);
 const media = `${localUrl("en")}images/`;
-const supportingWork = [
-  ...ravenProjects.map(({ title, repository }) => ({
-    title,
-    description: t.raven[repository],
-    href: `${profile.github}/${repository}`,
-    label: t.repository(title),
-  })),
-  {
-    title: pastifixProject.name,
-    description: t.pastifix.projectDescription,
-    href: localUrl(language, pastifixProject.path),
-    label: t.pastifix.readCase,
-  },
-];
+const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
+  (id) => {
+    const project = getCaseProject(id);
+    return {
+      title: project.name,
+      description:
+        id === "pastifix" ? t.pastifix.projectDescription : t.raven[id],
+      href: localUrl(language, casePath(id)),
+      label: project.copy(language).readCase,
+    };
+  }
+);
 ---
 
 <section aria-labelledby="hero-name" class="hero">

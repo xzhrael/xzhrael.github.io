@@ -449,29 +449,15 @@ html[lang="ja"] .section-title {
 }
 
 .edge-masthead {
-  --wordmark-ink: var(--ink);
-  --wordmark-mark: var(--accent);
   max-width: 100%;
   font-family: var(--font-latin);
   font-size: min(15.1vw, 25rem);
   font-weight: 900;
   line-height: 0.82;
-  color: var(--wordmark-ink);
+  color: var(--ink);
   text-transform: uppercase;
   letter-spacing: -0.095em;
   white-space: nowrap;
-}
-
-@supports (-webkit-text-stroke: 1px currentColor) {
-  .masthead-outline {
-    color: transparent;
-    -webkit-text-stroke: clamp(1px, 0.2vw, 4px) var(--wordmark-ink);
-    paint-order: stroke fill;
-  }
-}
-
-.masthead-period {
-  color: var(--wordmark-mark);
 }
 
 .contact-footer {
@@ -546,8 +532,7 @@ html[lang="ja"] .section-title {
 }
 
 .footer-masthead .edge-masthead {
-  --wordmark-ink: var(--paper);
-  --wordmark-mark: #edb09d;
+  color: var(--paper);
 }
 
 @media (min-width: 41rem) {
@@ -567,6 +552,69 @@ html[lang="ja"] .section-title {
 
 .case-header {
   padding-block: clamp(1.5rem, 4vw, 4rem) clamp(1.6rem, 5vw, 5rem);
+}
+
+.case-preview {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.case-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.case-preview-heading h2 {
+  font-size: 1.3rem;
+}
+
+.case-previews {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.case-capture {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.case-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e6ded1;
+  border: 1px solid var(--rule);
+}
+
+.case-capture figcaption {
+  padding-block: 0.6rem 0;
+  border-bottom: 0;
+}
+
+.case-capture-portrait {
+  justify-self: center;
+  width: min(100%, 24rem);
+}
+
+.case-source {
+  justify-self: start;
+}
+
+@media (min-width: 48rem) {
+  .case-previews-multiple {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .case-previews-multiple .case-capture-portrait {
+    width: 100%;
+  }
 }
 
 .case-header .folio {

@@ -1,22 +1,19 @@
 ---
 import type { Language } from "../content";
-import {
-  content,
-  featuredProject,
-  localUrl,
-  pastifixProject,
-} from "../content";
-import ProjectPlate from "./project-plate.astro";
+import { content, localUrl } from "../content";
+import type { CaseId } from "../project-cases";
+import { getCaseProject } from "../project-cases";
 
 interface Props {
   language: Language;
-  secondary?: boolean;
+  project: CaseId;
 }
 
-const { language, secondary = false } = Astro.props;
+const { language, project: id } = Astro.props;
 const locale = content[language];
-const t = secondary ? locale.pastifix : locale;
-const project = secondary ? pastifixProject : featuredProject;
+const project = getCaseProject(id);
+const copy = project.copy(language);
+const media = `${localUrl("en")}images/`;
 ---
 
 <article class="frame case">
@@ -25,33 +22,66 @@ const project = secondary ? pastifixProject : featuredProject;
   >
   <header class="case-header">
     <p class="folio">
-      <span aria-hidden="true" class="folio-mark"></span>{t.projectRole}
+      <span aria-hidden="true" class="folio-mark"></span>{copy.projectRole}
     </p>
     <h1 class="case-name t-stagger is-shown">
       <span class="t-stagger-line"
         >{project.name}<span aria-hidden="true" class="accent">.</span></span
       >
     </h1>
-    <p>{t.caseDescription}</p>
+    <p>{copy.caseDescription}</p>
   </header>
-  <ProjectPlate language={language} secondary={secondary} />
+  <section aria-labelledby="case-preview" class="case-preview">
+    <div class="case-preview-heading">
+      <h2 id="case-preview">{locale.projectPreview}</h2>
+      {project.live && (
+        <a class="action" href={project.live}>
+          {locale.openProject(project.name)}
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+    <div
+      class:list={[
+        "case-previews",
+        { "case-previews-multiple": project.previews.length > 1 },
+      ]}
+    >
+      {project.previews.map(({ image, width, height, alt }, index) => {
+        const portrait = height > width;
+        return (
+          <figure
+            class:list={["case-capture", { "case-capture-portrait": portrait }]}
+            data-reveal
+          >
+            <img
+              alt={alt[language]}
+              decoding="async"
+              fetchpriority={index === 0 ? "high" : undefined}
+              height={height}
+              loading={index === 0 ? "eager" : "lazy"}
+              src={`${media}${image}`}
+              width={width}
+            />
+            <figcaption>
+              {project.name} ·{" "}
+              {portrait ? locale.mobileView : locale.desktopView}
+              <span>{project.stack}</span>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
   <div class="case-body">
-    {t.sections.map(({ heading, text }) => (
+    {copy.sections.map(({ heading, text }) => (
       <section>
         <h2>{heading}</h2>
         <p>{text}</p>
       </section>
     ))}
-    <div class="case-links">
-      {!secondary && (
-        <a class="action" href={featuredProject.live}>
-          {locale.viewLive}
-          <span aria-hidden="true">↗</span>
-        </a>
-      )}
-      <a class="action" href={project.repository}
-        >{t.source}<span aria-hidden="true">↗</span></a
-      >
-    </div>
+    <a class="action case-source" href={project.repository}>
+      {copy.source}<span aria-hidden="true">↗</span>
+    </a>
   </div>
 </article>

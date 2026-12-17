@@ -1,13 +1,8 @@
 ---
 import Masthead from "../components/masthead.astro";
 import type { Language } from "../content";
-import {
-  content,
-  featuredProject,
-  localUrl,
-  pastifixProject,
-  profile,
-} from "../content";
+import { content, localUrl, profile } from "../content";
+import { getCaseProject, isCaseId } from "../project-cases";
 import "../styles/global.css";
 
 interface Props {
@@ -18,11 +13,14 @@ interface Props {
 const { language, page = "" } = Astro.props;
 const t = content[language];
 const home = localUrl(language);
-const secondary = page === pastifixProject.path;
-const project = secondary ? pastifixProject : featuredProject;
-const pageContent = secondary ? t.pastifix : t;
-const title = page ? project.name : "Bagus Surya Mahendra";
-const description = page ? pageContent.caseDescription : t.homeDescription;
+const caseSegment = page.startsWith("work/") ? (page.split("/")[1] ?? "") : "";
+const caseProject = isCaseId(caseSegment)
+  ? getCaseProject(caseSegment)
+  : undefined;
+const title = caseProject ? caseProject.name : "Bagus Surya Mahendra";
+const description = caseProject
+  ? caseProject.copy(language).caseDescription
+  : t.homeDescription;
 const alternates = [
   { language: "en" as const, label: "English" },
   { language: "ja" as const, label: "日本語" },

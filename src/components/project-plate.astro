@@ -1,21 +1,14 @@
 ---
 import type { Language } from "../content";
-import {
-  content,
-  featuredProject,
-  localUrl,
-  pastifixProject,
-} from "../content";
+import { content, featuredProject, localUrl } from "../content";
 
 interface Props {
   language: Language;
-  secondary?: boolean;
 }
 
-const { language, secondary = false } = Astro.props;
-const locale = content[language];
-const t = secondary ? locale.pastifix : locale;
-const project = secondary ? pastifixProject : featuredProject;
+const { language } = Astro.props;
+const t = content[language];
+const project = featuredProject;
 const screenshot = `${localUrl("en")}images/${project.image}`;
 ---
 

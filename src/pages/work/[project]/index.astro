@@ -1,0 +1,20 @@
+---
+import CaseStudy from "../../../components/case-study.astro";
+import Site from "../../../layouts/site.astro";
+import type { CaseId } from "../../../project-cases";
+import { casePaths } from "../../../project-cases";
+
+export function getStaticPaths() {
+  return casePaths();
+}
+
+interface Props {
+  project: CaseId;
+}
+
+const { project } = Astro.props;
+---
+
+<Site language="en" page={`work/${project}/`}>
+  <CaseStudy language="en" project={project} />
+</Site>
