@@ -15,6 +15,6 @@ The shared text lives in `src/content.ts`, and the per-project case copy and pre
 
 ## Publish to GitHub Pages
 
-Publishing is manual so changes can be reviewed before they go live. This public repository deploys with GitHub Actions as the Pages source: run the **GitHub Pages** workflow from the Actions tab, or dispatch it after pushing. The workflow uses the repository name as the deployment subpath and deploys `dist/` to GitHub Pages.
+Publishing is manual so changes can be reviewed before they go live. This public repository is named `xzhrael.github.io`, so GitHub Pages serves the site at `https://xzhrael.github.io/` with GitHub Actions as the Pages source: run the **GitHub Pages** workflow from the Actions tab, or dispatch it after pushing. The workflow builds for the root path and deploys `dist/` to GitHub Pages.
 
 The published portfolio includes the supplied public contact links and email. It does not contain the CV PDF or phone number.
