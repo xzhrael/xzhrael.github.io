@@ -182,6 +182,7 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     const teaser = hero?.querySelector<HTMLElement>(".teaser-slot");
     const masthead = hero?.querySelector<HTMLElement>(".hero-masthead");
     hero?.classList.add("has-scroll-motion");
+    const panels = [...document.querySelectorAll<HTMLElement>("[data-panel]")];
     let frame = 0;
 
     function updateHero() {
@@ -226,8 +227,73 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       );
     }
 
+    const clamp = (value: number, min = 0, max = 1) =>
+      Math.min(max, Math.max(min, value));
+    const easeOutQuad = (value: number) => 1 - (1 - value) ** 2;
+    const easeInOutSine = (value: number) =>
+      -(Math.cos(Math.PI * value) - 1) / 2;
+
+    function updatePanels() {
+      if (!panels.length) {
+        return;
+      }
+
+      const viewport = window.innerHeight;
+      for (const panel of panels) {
+        const frameElement = panel.querySelector<HTMLElement>(".frame");
+        const surface = panel.querySelector<HTMLElement>(".panel-surface");
+        if (!(frameElement && surface)) {
+          continue;
+        }
+
+        const box = panel.getBoundingClientRect();
+        const sectionWidth = Math.max(1, panel.offsetWidth);
+        const sectionHeight = Math.max(1, panel.offsetHeight);
+        const contentWidth = Math.max(1, frameElement.offsetWidth);
+        const startScale = clamp(contentWidth / sectionWidth);
+        const leadDistance = viewport * 0.2;
+        const growthDistance = viewport * 0.6;
+        const scrollDistance =
+          leadDistance + growthDistance + Math.max(0, sectionHeight - viewport);
+        const progress = clamp(viewport * 0.8 - box.top, 0, scrollDistance);
+        const lead =
+          leadDistance > 0 ? easeInOutSine(clamp(progress / leadDistance)) : 1;
+        const growth = progress - leadDistance;
+        const growthProgress = clamp(growth / growthDistance);
+        const widthProgress = easeOutQuad(clamp(growthProgress / 0.18));
+        const scaleX = startScale + (1 - startScale) * widthProgress;
+        const rawHeight =
+          growth <= growthDistance
+            ? 4 + (viewport - 4) * growthProgress
+            : viewport + growth - growthDistance;
+        const height = Math.min(sectionHeight, rawHeight);
+        const left = ((1 - scaleX) / 2) * 100;
+        const right = left + (1 - lead) * scaleX * 100;
+        const bottom = Math.max(0, sectionHeight - height);
+
+        panel.style.setProperty("--panel-scale-x", String(scaleX));
+        panel.style.setProperty(
+          "--panel-scale-y",
+          String(height / sectionHeight)
+        );
+        panel.style.setProperty("--panel-clip-left", `${left}%`);
+        panel.style.setProperty("--panel-clip-right", `${right}%`);
+        panel.style.setProperty("--panel-clip-bottom", `${bottom}px`);
+
+        panel.classList.toggle("is-panel-open", bottom < 0.5 && scaleX > 0.999);
+
+        if (box.top <= viewport * 0.36) {
+          panel.classList.add("is-panel-revealed");
+        }
+      }
+    }
+
     function updateScenes() {
       frame = 0;
+      for (const panel of panels) {
+        panel.classList.toggle("has-panel-motion", !reducedMotion.matches);
+      }
+
       if (reducedMotion.matches) {
         return;
       }
@@ -242,15 +308,12 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
             : 0.5;
           return Math.max(0, Math.min(1, (0.89 - midpoint) / 0.53));
         }
-        const revealDistance =
-          scene.dataset.scrollScene === "panel"
-            ? viewport * 0.74
-            : viewport + height;
-        const value = (viewport - top) / revealDistance;
+        const value = (viewport - top) / (viewport + height);
         return Math.max(0, Math.min(1, value));
       });
 
       updateHero();
+      updatePanels();
       for (const [index, scene] of scenes.entries()) {
         const property =
           scene.dataset.scrollScene === "statement"
@@ -266,12 +329,20 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       }
     }
 
-    if (scenes.length) {
+    if (scenes.length || panels.length) {
       window.addEventListener("scroll", scheduleScenes, { passive: true });
       window.addEventListener("resize", scheduleScenes);
       window.addEventListener("pageshow", scheduleScenes);
       reducedMotion.addEventListener("change", scheduleScenes);
-      scheduleScenes();
+      document.fonts.ready.then(scheduleScenes);
+      window.addEventListener("load", scheduleScenes);
+      if ("ResizeObserver" in window) {
+        const panelObserver = new ResizeObserver(scheduleScenes);
+        for (const panel of panels) {
+          panelObserver.observe(panel);
+        }
+      }
+      updateScenes();
     }
     </script>
   </body>

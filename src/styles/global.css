@@ -393,7 +393,6 @@ html[lang="ja"] .section-title {
   justify-self: center;
   width: min(100%, 15rem);
   height: auto;
-  border: 1px solid #a28e82;
   border-radius: 0.4rem;
 }
 
@@ -428,7 +427,6 @@ html[lang="ja"] .section-title {
   padding: 0;
   margin: 0;
   list-style: none;
-  border-top: 1px solid var(--night-rule);
 }
 
 .experience li {
@@ -436,6 +434,10 @@ html[lang="ja"] .section-title {
   gap: 0.2rem 1rem;
   padding-block: 0.85rem;
   border-bottom: 1px solid var(--night-rule);
+}
+
+.experience li:first-child {
+  border-top: 1px solid var(--night-rule);
 }
 
 .experience strong,
@@ -598,8 +600,7 @@ html[lang="ja"] .section-title {
 }
 
 .case-capture-portrait {
-  justify-self: center;
-  width: min(100%, 24rem);
+  width: 100%;
 }
 
 .case-source {
@@ -608,12 +609,8 @@ html[lang="ja"] .section-title {
 
 @media (min-width: 48rem) {
   .case-previews-multiple {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-  }
-
-  .case-previews-multiple .case-capture-portrait {
-    width: 100%;
   }
 }
 

@@ -86,13 +86,26 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
   </div>
 </section>
 
-<section class="approach panel-reveal" data-scroll-scene="panel" id="approach">
+<section
+  class="approach panel-reveal"
+  data-panel
+  data-scroll-scene
+  id="approach"
+>
+  <div aria-hidden="true" class="panel-surface"></div>
   <div class="frame">
-    <h2 class="section-title">{t.approach}</h2>
+    <h2 class="section-title panel-title">
+      <span class="panel-title-text">{t.approach}</span>
+    </h2>
     <div class="approach-inner">
       <div class="focus-list">
         {t.focus.map(({ title, text }, index) => (
-          <details name="focus" open={index === 0}>
+          <details
+            data-panel-item
+            name="focus"
+            open={index === 0}
+            style={`--panel-delay:${200 + index * 70}ms`}
+          >
             <summary>
               {title}
               <span aria-hidden="true" />
@@ -101,7 +114,12 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
           </details>
         ))}
       </div>
-      <figure class="diagram" data-scroll-scene>
+      <figure
+        class="diagram"
+        data-panel-item
+        data-scroll-scene
+        style="--panel-delay: 400ms;"
+      >
         <div class="diagram-sheet">
           <div class="diagram-phone">
             <ol>
@@ -158,17 +176,22 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
   </section>
 </section>
 
-<section class="about panel-reveal" data-scroll-scene="panel" id="about">
+<section class="about panel-reveal" data-panel data-scroll-scene id="about">
+  <div aria-hidden="true" class="panel-surface"></div>
   <div class="frame about-inner">
     <div>
-      <p class="folio">
+      <p class="folio" data-panel-item style="--panel-delay: 0ms;">
         <span aria-hidden="true" class="folio-mark"></span>{t.location}
       </p>
-      <h2 class="section-title">{t.about}</h2>
-      <p class="about-copy">{t.aboutText}</p>
+      <h2 class="section-title panel-title">
+        <span class="panel-title-text">{t.about}</span>
+      </h2>
+      <p class="about-copy" data-panel-item style="--panel-delay: 200ms;">
+        {t.aboutText}
+      </p>
       <ul class="experience">
-        {t.experience.map(({ date, employer, role }) => (
-          <li>
+        {t.experience.map(({ date, employer, role }, index) => (
+          <li data-panel-item style={`--panel-delay:${400 + index * 70}ms`}>
             <span class="experience-date">{date}</span>
             <div>
               <strong>{employer}</strong>
@@ -178,7 +201,12 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
         ))}
       </ul>
     </div>
-    <figure class="about-photo" data-scroll-scene>
+    <figure
+      class="about-photo"
+      data-panel-item
+      data-scroll-scene
+      style="--panel-delay: 600ms;"
+    >
       <div>
         <img
           alt={t.photoAlt}

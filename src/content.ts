@@ -29,7 +29,7 @@ export const content = {
   en: {
     about: "About",
     aboutText:
-      "I’m a recent Information Technology graduate from Universitas Dian Nuswantoro, with hands-on experience building responsive web interfaces. I’m looking for a junior software engineering role where I can keep working on the frontend and learn more about the systems behind it.",
+      "I’m a recent Information Technology graduate from Universitas Dian Nuswantoro (UDINUS), with hands-on experience building responsive web interfaces. I’m looking for a junior software engineering role where I can keep working on the frontend and learn more about the systems behind it.",
     back: "Back to selected work",
     caseDescription:
       "How Ravenfiles makes file editing and conversion available in the browser, with processing on the device.",
@@ -170,7 +170,7 @@ export const content = {
   ja: {
     about: "プロフィール",
     aboutText:
-      "ディアン・ヌスワントロ大学で情報技術を学び、画面サイズに対応したウェブUIの実装を経験しました。フロントエンドの経験を活かしながら、その裏側の仕組みも学べるジュニアソフトウェアエンジニアの仕事を探しています。",
+      "ディアン・ヌスワントロ大学（UDINUS）で情報技術を学び、画面サイズに対応したウェブUIの実装を経験しました。フロントエンドの経験を活かしながら、その裏側の仕組みも学べるジュニアソフトウェアエンジニアの仕事を探しています。",
     back: "制作実績に戻る",
     caseDescription:
       "Ravenfilesは、ファイルの編集や変換をブラウザで行うツールです。処理は利用者の端末内で行います。",
