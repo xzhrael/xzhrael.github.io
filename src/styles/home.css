@@ -50,14 +50,9 @@
 
 .hero-teaser {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   width: 100%;
   aspect-ratio: 16 / 9;
-  padding: clamp(0.7rem, 3.2%, 1rem) clamp(0.8rem, 3.8%, 1.15rem);
   overflow: clip;
-  color: var(--paper);
   background: #302622;
   border-radius: 0.2rem;
   isolation: isolate;
@@ -73,44 +68,6 @@
   content: "";
   background: var(--rust);
   border-radius: 50%;
-}
-
-.teaser-kicker {
-  display: flex;
-  gap: 0.45rem;
-  align-items: center;
-  font-size: clamp(0.58rem, 0.78vw, 0.75rem);
-  font-weight: 800;
-  line-height: 1.25;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-:where(html[lang="ja"]) .teaser-kicker {
-  letter-spacing: 0.04em;
-}
-
-.teaser-kicker .folio-mark {
-  width: 0.38rem;
-  height: 0.38rem;
-}
-
-.teaser-name {
-  font-size: clamp(1.55rem, 2.9vw, 2.85rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.075em;
-}
-
-.teaser-dot {
-  color: #edb09d;
-}
-
-.teaser-place {
-  font-size: clamp(0.6rem, 0.82vw, 0.78rem);
-  font-weight: 600;
-  line-height: 1.25;
-  color: #e4d8c7;
 }
 
 .hero-masthead {
