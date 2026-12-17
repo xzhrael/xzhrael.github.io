@@ -200,26 +200,28 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       const openness = 1 - (1 - progress) ** 2;
       const widthFraction = stageBox.width < 660 ? 0.9 : 0.8;
       const margin = stageBox.height * 0.035;
-      const aboveName = Math.max(
-        1,
-        stageBox.height - masthead.offsetHeight - margin * 3
-      );
+      const nameBottom = masthead.offsetHeight + margin;
+      const belowName = Math.max(1, stageBox.height - nameBottom - margin * 2);
       const targetWidth = Math.min(
         stageBox.width * widthFraction,
-        (aboveName * 16) / 9
+        (belowName * 16) / 9
       );
       const shiftX =
         stageBox.left + stageBox.width / 2 - (slotBox.left + slotBox.width / 2);
       const shiftY =
         stageBox.top +
+        nameBottom +
         margin +
-        aboveName / 2 -
+        belowName / 2 -
         (slotBox.top + slotBox.height / 2);
 
       hero.style.setProperty("--hero-open", String(openness));
       hero.style.setProperty("--teaser-x", `${shiftX}px`);
       hero.style.setProperty("--teaser-y", `${shiftY}px`);
-      hero.style.setProperty("--masthead-lift", `${margin}px`);
+      hero.style.setProperty(
+        "--masthead-lift",
+        `${stageBox.height - nameBottom}px`
+      );
       hero.style.setProperty(
         "--teaser-scale",
         String(Math.max(0, targetWidth / slotBox.width - 1))
