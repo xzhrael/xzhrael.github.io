@@ -38,7 +38,12 @@ const panelId = (index: number) => `case-panel-${id}-${index}`;
     <div class="case-preview-heading">
       <h2 id="case-preview">{locale.projectPreview}</h2>
       {project.live && (
-        <a class="action" href={project.live}>
+        <a
+          class="action"
+          href={project.live}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           {locale.openProject(project.name)}
           <span aria-hidden="true">↗</span>
         </a>
@@ -103,7 +108,12 @@ const panelId = (index: number) => `case-panel-${id}-${index}`;
         <p>{text}</p>
       </section>
     ))}
-    <a class="action case-source" href={project.repository}>
+    <a
+      class="action case-source"
+      href={project.repository}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
       {copy.source}<span aria-hidden="true">↗</span>
     </a>
   </div>

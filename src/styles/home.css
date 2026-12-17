@@ -1,6 +1,6 @@
 .hero-stage {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   grid-template-columns: minmax(0, 1fr);
   min-height: min(40rem, calc(78svh - 4.5rem));
   padding-block-start: clamp(2rem, 6svh, 4.5rem);
@@ -34,45 +34,10 @@
   color: var(--muted);
 }
 
-.hero-media {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  align-items: end;
-  justify-items: end;
-  padding-block: clamp(1.65rem, 5vh, 4rem) 1.1rem;
-}
-
-.teaser-slot {
-  width: min(79%, 22rem);
-  aspect-ratio: 16 / 9;
-}
-
-.hero-teaser {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: clip;
-  background: #302622;
-  border-radius: 0.2rem;
-  isolation: isolate;
-}
-
-.hero-teaser::after {
-  position: absolute;
-  right: -13%;
-  bottom: -48%;
-  z-index: -1;
-  width: 58%;
-  aspect-ratio: 1;
-  content: "";
-  background: var(--rust);
-  border-radius: 50%;
-}
-
 .hero-masthead {
   position: relative;
   z-index: 2;
+  align-self: end;
   justify-self: center;
   max-width: 100%;
   overflow: clip;
@@ -379,10 +344,6 @@ body:has(.hero) {
     min-height: calc(100svh - var(--header-height));
   }
 
-  .teaser-slot {
-    width: clamp(15rem, 23vw, 34rem);
-  }
-
   .approach-inner {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: start;
@@ -401,37 +362,6 @@ body:has(.hero) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero.has-scroll-motion::after {
-    display: block;
-    height: 68svh;
-    content: "";
-  }
-
-  .has-scroll-motion .hero-stage {
-    position: sticky;
-    inset-block-start: var(--header-height);
-    overflow: clip;
-  }
-
-  .has-scroll-motion .hero-teaser {
-    border-radius: calc(0.2rem - var(--hero-open, 0) * 0.1rem);
-    transform: translate(
-        calc(var(--teaser-x, 0px) * var(--hero-open, 0)),
-        calc(var(--teaser-y, 0px) * var(--hero-open, 0))
-      )
-      scale(calc(1 + var(--teaser-scale, 0) * var(--hero-open, 0)));
-  }
-
-  .has-scroll-motion .hero-intro {
-    transform: translateY(calc(var(--hero-open, 0) * -31svh));
-  }
-
-  .has-scroll-motion .hero-masthead {
-    transform: translateY(
-      calc(-1 * var(--hero-open, 0) * var(--masthead-lift, 0px))
-    );
-  }
-
   .statement-word {
     --word-reveal: clamp(
       0,
