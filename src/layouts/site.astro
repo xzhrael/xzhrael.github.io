@@ -52,23 +52,34 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
         <span class="visually-hidden" lang="en">Bagus Surya Mahendra</span>
         <span aria-hidden="true">b<span class="accent">.</span></span>
       </a>
-      <nav aria-label={t.navLabel} class="site-nav">
-        <a href={`${home}#work`}>{t.work}</a>
-        <a href={`${home}#about`}>{t.about}</a>
-        <a href="#contact">{t.contact}</a>
-      </nav>
-      <nav aria-label={t.language} class="languages">
-        {alternates.map(({ language: locale, label }) => (
-          <a
-            aria-current={locale === language ? "page" : undefined}
-            href={localUrl(locale, page)}
-            hreflang={locale}
-            lang={locale}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
+      <div class="header-actions">
+        <a class="header-contact" href="#contact"
+          ><span aria-hidden="true">✳</span>{t.talk}</a
+        >
+        <details class="site-menu">
+          <summary>{t.menu}</summary>
+          <div class="menu-panel">
+            <nav aria-label={t.navLabel} class="site-nav">
+              <a href={`${home}#approach`}>{t.approach}</a>
+              <a href={`${home}#work`}>{t.work}</a>
+              <a href={`${home}#about`}>{t.about}</a>
+              <a href="#contact">{t.contact}</a>
+            </nav>
+            <nav aria-label={t.language} class="languages">
+              {alternates.map(({ language: locale, label }) => (
+                <a
+                  aria-current={locale === language ? "page" : undefined}
+                  href={localUrl(locale, page)}
+                  hreflang={locale}
+                  lang={locale}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </details>
+      </div>
     </header>
     <main id="main">
       <slot />
@@ -92,6 +103,30 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       </div>
     </footer>
     <script>
+    const menu = document.querySelector<HTMLDetailsElement>(".site-menu");
+    if (menu) {
+      const trigger = menu.querySelector("summary");
+      menu.addEventListener("click", (event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest("a[href]")
+        ) {
+          menu.open = false;
+        }
+      });
+      document.addEventListener("pointerdown", (event) => {
+        if (event.target instanceof Node && !menu.contains(event.target)) {
+          menu.open = false;
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          trigger?.focus();
+        }
+      });
+    }
+
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     if (!reducedMotion.matches) {
       for (const block of document.querySelectorAll(".t-stagger")) {
@@ -117,6 +152,42 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
           observer.observe(plate);
         }
       }
+    }
+
+    const scenes = [
+      ...document.querySelectorAll<HTMLElement>("[data-scroll-scene]"),
+    ];
+    let frame = 0;
+
+    function updateScenes() {
+      frame = 0;
+      const viewport = window.innerHeight;
+      const progress = scenes.map((scene) => {
+        const { top, height } = scene.getBoundingClientRect();
+        const value =
+          scene.dataset.scrollScene === "hero"
+            ? -top / height
+            : (viewport - top) / (viewport + height);
+        return Math.max(0, Math.min(1, value));
+      });
+
+      for (const [index, scene] of scenes.entries()) {
+        scene.style.setProperty("--scroll-progress", String(progress[index]));
+      }
+    }
+
+    function scheduleScenes() {
+      if (!(frame || reducedMotion.matches)) {
+        frame = requestAnimationFrame(updateScenes);
+      }
+    }
+
+    if (scenes.length) {
+      window.addEventListener("scroll", scheduleScenes, { passive: true });
+      window.addEventListener("resize", scheduleScenes);
+      window.addEventListener("pageshow", scheduleScenes);
+      reducedMotion.addEventListener("change", scheduleScenes);
+      scheduleScenes();
     }
     </script>
   </body>

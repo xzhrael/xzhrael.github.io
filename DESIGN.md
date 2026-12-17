@@ -7,6 +7,6 @@ Direction: editorial portfolio, with the pacing of [Jeppesen](https://jeppesen.d
 - **Color:** the measured paper `#f2ede4`, ink `#252525`, and muted `#5b5b5b` create a printed-page hierarchy. Rust red marks project and folio details; it is specific to this adaptation.
 - **Type:** Satoshi gives Bagus a bold Latin wordmark; Japanese text uses a Japanese sans-serif stack, tuned separately for line spacing and line breaks.
 - **Motif:** small folio marks and ruled captions let each part read like an entry in the same notebook.
-- **Layout:** a two-line name gives way to a wide portrait plate, a full-width featured project, and a compact experience list. The shift in scale keeps the role and main project easy to find.
-- **Media:** keep the portrait plate at 16:9 on wide screens; let it recompose on phones rather than shrink legibility. Reserve project image space before load.
-- **Motion:** a brief stagger puts the name before the supporting copy; media reveals draw the eye to evidence, not navigation. All reading and links work without animation.
+- **Layout:** keep the introductory copy at the upper left, a 16:9 PastiFIX teaser to the right, and the wordmark across the bottom. Follow with a pull quote, an interactive focus section, project work, and a portrait alongside experience.
+- **Media:** paper grain supports the printed-editorial identity; the teaser reuses the real PastiFIX capture and the layout diagram shows how service, listing, and booking information are ordered.
+- **Motion:** the teaser and wordmark move at different rates, and the diagram, project plates, and portrait drift in their own frames. Native scrolling remains in control, and all reading and links work without animation.

@@ -7,6 +7,12 @@ export const profile = {
   project: "https://github.com/xzhrael/PastiFIX",
 };
 
+export const ravenProjects = [
+  { title: "Ravenlink", repository: "ravenlink" },
+  { title: "Ravenfiles", repository: "ravenfiles" },
+  { title: "RavenCard", repository: "ravencard" },
+] as const;
+
 export const content = {
   en: {
     about: "About",
@@ -17,13 +23,59 @@ export const content = {
       "How I contributed to the mobile frontend of PastiFIX, a marketplace for construction and repair services.",
     contact: "Contact",
     contactHeading: "Have a role in mind?",
+    talk: "Talk to Bagus",
+    menu: "Menu",
+    heroHeadline: [
+      "I build for the small screen.",
+      "And everything wider, too.",
+    ],
+    teaser: "PastiFIX case study",
+    statement: ["A smaller screen changes", "what needs to come first."],
+    approach: "What I work on",
+    diagram: "Mobile layout study",
+    diagramSteps: ["Service overview", "Service list", "Booking action"],
+    focus: [
+      {
+        title: "Responsive interfaces",
+        text: "On PastiFIX, I worked on the mobile layout so the service information and booking action were easy to find.",
+      },
+      {
+        title: "Frontend components",
+        text: "At Gamelab Indonesia, I built React interfaces and worked on the UI components that make up those screens.",
+      },
+      {
+        title: "API integration",
+        text: "I’ve worked on connecting web interfaces to APIs and on frontend features for internal web applications.",
+      },
+    ],
+    moreWork: "More projects",
+    repository: (project: string) => `${project} on GitHub`,
+    raven: {
+      ravenlink:
+        "A bio-link builder with drag-and-drop blocks, live theme previews, and link analytics.",
+      ravenfiles:
+        "A browser-based toolkit for PDFs, images, media, and archives. Files are processed on the device.",
+      ravencard:
+        "A mobile-first Japanese study app with flashcards, quizzes, pronunciation, and offline access.",
+    },
+    projects: [
+      {
+        title: "Lilly Robes",
+        stack: "Laravel · JavaScript",
+        text: "Responsive pages for browsing and customizing wedding apparel and makeup services.",
+      },
+      {
+        title: "Pharmora",
+        stack: "React · Tailwind CSS",
+        text: "Responsive listing and detail pages for an online medicine-ordering project.",
+      },
+    ],
     heroDescription:
       "I’m Bagus, a recent Information Technology graduate in Indonesia. I build responsive web interfaces and care about how they work on a phone.",
     homeDescription:
       "Bagus Surya Mahendra, junior software engineer portfolio. Explore selected frontend work, experience, and contact links.",
     language: "Language",
     location: "Central Java, Indonesia",
-    name: ["Bagus Surya", "Mahendra"],
     navLabel: "Main navigation",
     photoAlt: "Portrait of Bagus Surya Mahendra",
     photoCaption: "Bagus Surya Mahendra",
@@ -52,7 +104,6 @@ export const content = {
     skip: "Skip to content",
     source: "View PastiFIX on GitHub",
     work: "Selected work",
-    workLink: "View selected work",
     experience: [
       {
         date: "Oct–Nov 2024",
@@ -80,13 +131,56 @@ export const content = {
       "建設・修理サービスのマッチングサイト「PastiFIX」で担当した、モバイル向けフロントエンドの紹介です。",
     contact: "お問い合わせ",
     contactHeading: "採用についてのお問い合わせ",
+    talk: "バグスに連絡",
+    menu: "メニュー",
+    heroHeadline: ["小さな画面から考える。", "広い画面でも使いやすく。"],
+    teaser: "PastiFIXの制作事例",
+    statement: ["画面が小さくなると、", "先に伝えるべきことも変わる。"],
+    approach: "取り組んでいること",
+    diagram: "モバイル画面の構成",
+    diagramSteps: ["サービスの概要", "サービス一覧", "予約への案内"],
+    focus: [
+      {
+        title: "レスポンシブUI",
+        text: "PastiFIXでは、サービス情報と予約への案内を見つけやすいモバイル向けレイアウトを担当しました。",
+      },
+      {
+        title: "フロントエンドのコンポーネント",
+        text: "Gamelab Indonesiaでは、Reactで画面を実装し、画面を構成するUIコンポーネントの開発に携わりました。",
+      },
+      {
+        title: "API連携",
+        text: "ウェブUIとAPIの連携や、社内ウェブアプリのフロントエンド機能の実装を経験しました。",
+      },
+    ],
+    moreWork: "その他の制作実績",
+    repository: (project: string) => `GitHubで${project}を見る`,
+    raven: {
+      ravenlink:
+        "ドラッグ＆ドロップで項目を並べ替え、テーマのプレビューやクリックの集計ができるプロフィールリンク作成ツール。",
+      ravenfiles:
+        "PDF、画像、音声・動画、アーカイブを扱うブラウザ用ツール。ファイルの処理は端末内で行います。",
+      ravencard:
+        "フラッシュカード、クイズ、読み上げを使えるスマートフォン向けの日本語学習アプリ。オフラインにも対応しています。",
+    },
+    projects: [
+      {
+        title: "Lilly Robes",
+        stack: "Laravel · JavaScript",
+        text: "ウェディング衣装やメイクサービスの閲覧・カスタマイズに使うレスポンシブな画面を制作しました。",
+      },
+      {
+        title: "Pharmora",
+        stack: "React · Tailwind CSS",
+        text: "医薬品をオンラインで注文するプロジェクトで、商品一覧と詳細のレスポンシブな画面を制作しました。",
+      },
+    ],
     heroDescription:
       "インドネシア出身のバグスです。大学で情報技術を学び、スマートフォンでも使いやすいウェブUIを実装しています。",
     homeDescription:
       "バグス・スルヤ・マヘンドラのポートフォリオ。フロントエンドの制作実績、経歴、連絡先を掲載しています。",
     language: "言語",
     location: "インドネシア・中部ジャワ州",
-    name: ["Bagus Surya", "Mahendra"],
     navLabel: "メインナビゲーション",
     photoAlt: "バグス・スルヤ・マヘンドラのプロフィール写真",
     photoCaption: "バグス・スルヤ・マヘンドラ",
@@ -114,7 +208,6 @@ export const content = {
     skip: "本文へ移動",
     source: "GitHubでPastiFIXを見る",
     work: "制作実績",
-    workLink: "制作実績を見る",
     experience: [
       {
         date: "2024年10月〜11月",

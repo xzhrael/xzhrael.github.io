@@ -1,6 +1,7 @@
 ---
 import type { Language } from "../content";
-import { content, localUrl } from "../content";
+import { content, localUrl, profile, ravenProjects } from "../content";
+import "../styles/home.css";
 import ProjectPlate from "./project-plate.astro";
 
 interface Props {
@@ -9,81 +10,156 @@ interface Props {
 
 const { language } = Astro.props;
 const t = content[language];
-const photo = `${localUrl("en")}images/bagus-surya.webp`;
+const caseUrl = localUrl(language, "work/pastifix/");
+const media = `${localUrl("en")}images/`;
 ---
 
-<section aria-labelledby="hero-name" class="frame hero">
-  <div class="hero-meta">
+<section aria-labelledby="hero-name" class="hero" data-scroll-scene="hero">
+  <div class="frame hero-intro">
+    <h1 class="t-stagger is-shown" id="hero-name">
+      <strong class="t-stagger-line">{t.heroHeadline[0]}</strong>
+      <span class="t-stagger-line t-stagger-line--2">{t.heroHeadline[1]}</span>
+    </h1>
+    <p>{t.heroDescription}</p>
+  </div>
+  <div class="frame hero-media">
+    <a class="hero-teaser" href={caseUrl}>
+      <img
+        alt=""
+        fetchpriority="high"
+        height="1440"
+        src={`${media}pastifix-mobile.webp`}
+        width="780"
+      >
+      <span aria-hidden="true" class="teaser-title"
+        >PastiFIX<span>.</span></span
+      >
+      <span class="teaser-label"
+        >{t.teaser}<span aria-hidden="true">↗</span></span
+      >
+    </a>
+  </div>
+  <p class="hero-masthead" lang="en">
+    Bagus Surya<span aria-hidden="true" class="accent">.</span>
+  </p>
+</section>
+
+<section aria-labelledby="statement" class="statement" data-scroll-scene>
+  <div class="frame statement-inner">
     <p class="folio">
       <span aria-hidden="true" class="folio-mark"></span>{t.role}
     </p>
-    <p>{t.location}</p>
+    <h2 id="statement">
+      <span>{t.statement[0]}</span>
+      <span>{t.statement[1]}</span>
+    </h2>
   </div>
-  <h1 class="hero-name t-stagger is-shown" id="hero-name" lang="en">
-    <span class="t-stagger-line">{t.name[0]}</span>
-    <span class="t-stagger-line t-stagger-line--2"
-      >{t.name[1]}<span aria-hidden="true" class="accent">.</span></span
-    >
-  </h1>
-  <div class="hero-intro">
-    <p>{t.heroDescription}</p>
-    <a class="action" href="#work"
-      >{t.workLink}<span aria-hidden="true">↓</span></a
-    >
-  </div>
-  <figure class="portrait-figure">
-    <div class="portrait-plate">
-      <img
-        alt={t.photoAlt}
-        fetchpriority="high"
-        height="1250"
-        src={photo}
-        width="933"
-      >
-      <span aria-hidden="true" class="portrait-type">B<span>.</span></span>
+</section>
+
+<section class="approach" id="approach">
+  <div class="frame">
+    <h2 class="section-title">{t.approach}</h2>
+    <div class="approach-inner">
+      <div class="focus-list">
+        {t.focus.map(({ title, text }, index) => (
+          <details name="focus" open={index === 0}>
+            <summary>
+              {title}
+              <span aria-hidden="true" />
+            </summary>
+            <p>{text}</p>
+          </details>
+        ))}
+      </div>
+      <figure class="diagram" data-scroll-scene>
+        <div class="diagram-sheet">
+          <div class="diagram-phone">
+            <ol>
+              {t.diagramSteps.map((step) => <li>{step}</li>)}
+            </ol>
+          </div>
+          <p aria-hidden="true" class="diagram-mark">P/F</p>
+        </div>
+        <figcaption>{t.diagram}<span>PastiFIX</span></figcaption>
+      </figure>
     </div>
-    <figcaption>{t.photoCaption}<span>{t.location}</span></figcaption>
-  </figure>
+  </div>
 </section>
 
 <section class="frame work" id="work">
-  <p class="folio">
-    <span aria-hidden="true" class="folio-mark"></span>01 / {t.work}
-  </p>
   <h2 class="section-title">{t.work}</h2>
-  <article class="project">
+  <article class="project" data-scroll-scene>
     <ProjectPlate language={language} />
     <div class="project-copy">
       <h3>PastiFIX</h3>
       <div>
         <p>{t.projectDescription}</p>
-        <a class="action" href={localUrl(language, "work/pastifix/")}
+        <a class="action" href={caseUrl}
           >{t.readCase}<span aria-hidden="true">↗</span></a
         >
       </div>
     </div>
   </article>
+  <div class="raven-work">
+    {ravenProjects.map(({ title, repository }, index) => (
+      <article class="raven-entry" data-scroll-scene>
+        <div aria-hidden="true" class="raven-visual">
+          <span class="raven-number">0{index + 1}</span>
+          <span class="raven-title">{title}</span>
+        </div>
+        <h3>{title}</h3>
+        <p>{t.raven[repository]}</p>
+        <a class="action" href={`${profile.github}/${repository}`}>
+          {t.repository(title)}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <section class="more-work">
+    <h3>{t.moreWork}</h3>
+    {t.projects.map(({ title, stack, text }) => (
+      <div class="work-row">
+        <h4>{title}</h4>
+        <p>{text}</p>
+        <p>{stack}</p>
+      </div>
+    ))}
+  </section>
 </section>
 
 <section class="about" id="about">
   <div class="frame about-inner">
     <div>
       <p class="folio">
-        <span aria-hidden="true" class="folio-mark"></span>02 / {t.about}
+        <span aria-hidden="true" class="folio-mark"></span>{t.location}
       </p>
       <h2 class="section-title">{t.about}</h2>
       <p class="about-copy">{t.aboutText}</p>
+      <ul class="experience">
+        {t.experience.map(({ date, employer, role }) => (
+          <li>
+            <span class="experience-date">{date}</span>
+            <div>
+              <strong>{employer}</strong>
+              <span>{role}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
-    <ul class="experience">
-      {t.experience.map(({ date, employer, role }) => (
-        <li>
-          <span class="experience-date">{date}</span>
-          <div>
-            <strong>{employer}</strong>
-            <span>{role}</span>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <figure class="about-photo" data-scroll-scene>
+      <div>
+        <img
+          alt={t.photoAlt}
+          decoding="async"
+          height="1250"
+          loading="lazy"
+          src={`${media}bagus-surya.webp`}
+          width="933"
+        >
+      </div>
+      <figcaption>{t.photoCaption}</figcaption>
+    </figure>
   </div>
 </section>
