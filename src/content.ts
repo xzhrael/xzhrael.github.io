@@ -108,7 +108,7 @@ export const content = {
       caseDescription:
         "My work on the mobile interface of PastiFIX, a construction and repair services marketplace project.",
       projectDescription:
-        "A web marketplace project for construction and repair services. I built mobile layouts for service information and booking.",
+        "A web marketplace project for construction and repair services.",
       projectImageAlt: "PastiFIX homepage on a phone",
       projectImageCaption: "PastiFIX homepage · Mobile viewport",
       projectRole: "Mobile frontend",
