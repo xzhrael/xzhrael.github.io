@@ -181,86 +181,62 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
     const scenes = [
       ...document.querySelectorAll<HTMLElement>("[data-scroll-scene]"),
     ];
-    const panels = [...document.querySelectorAll<HTMLElement>("[data-panel]")];
+    const panels = document.querySelectorAll<HTMLElement>(".section-reveal");
+    const sections = document.querySelectorAll<HTMLElement>(".section-jump");
     let frame = 0;
+    let lastSettledScroll = window.scrollY;
 
-    const clamp = (value: number, min = 0, max = 1) =>
-      Math.min(max, Math.max(min, value));
-    const easeOutQuad = (value: number) => 1 - (1 - value) ** 2;
-    const easeInOutSine = (value: number) =>
-      -(Math.cos(Math.PI * value) - 1) / 2;
+    const clampProgress = (progress: number) =>
+      Math.max(0, Math.min(1, progress));
 
-    function updatePanels() {
-      if (!panels.length) {
+    function updatePanels(viewport: number) {
+      for (const panel of panels) {
+        const { top, height } = panel.getBoundingClientRect();
+        const lead = clampProgress((viewport * 0.8 - top) / (viewport * 0.2));
+        const growth = clampProgress((viewport * 0.6 - top) / (viewport * 0.6));
+        const lineWidth = (1 - Math.cos(Math.PI * lead)) / 2;
+        const revealedHeight = 4 + (height - 4) * growth;
+        const inset = ((1 - lineWidth) / 2) * 100;
+
+        panel.style.setProperty("--panel-side", `${inset}%`);
+        panel.style.setProperty(
+          "--panel-bottom",
+          `${height - revealedHeight}px`
+        );
+        panel.classList.add("has-panel-motion");
+        panel.classList.toggle("is-panel-open", top <= 0);
+        if (top <= viewport * 0.36) {
+          panel.classList.add("is-section-revealed");
+        }
+      }
+    }
+
+    function alignNearbySection() {
+      const direction = Math.sign(window.scrollY - lastSettledScroll);
+      lastSettledScroll = window.scrollY;
+      if (reducedMotion.matches || document.activeViewTransition) {
         return;
       }
 
-      const viewport = window.innerHeight;
-      for (const panel of panels) {
-        const frameElement = panel.querySelector<HTMLElement>(".frame");
-        const surface = panel.querySelector<HTMLElement>(".panel-surface");
-        if (!(frameElement && surface)) {
-          continue;
-        }
-
-        const box = panel.getBoundingClientRect();
-        const sectionWidth = Math.max(1, panel.offsetWidth);
-        const sectionHeight = Math.max(1, panel.offsetHeight);
-        const contentWidth = Math.max(1, frameElement.offsetWidth);
-        const startScale = clamp(contentWidth / sectionWidth);
-        const leadDistance = viewport * 0.2;
-        const growthDistance = viewport * 0.6;
-        const scrollDistance =
-          leadDistance + growthDistance + Math.max(0, sectionHeight - viewport);
-        const progress = clamp(viewport * 0.8 - box.top, 0, scrollDistance);
-        const lead =
-          leadDistance > 0 ? easeInOutSine(clamp(progress / leadDistance)) : 1;
-        const growth = progress - leadDistance;
-        const growthProgress = clamp(growth / growthDistance);
-        const widthProgress = easeOutQuad(clamp(growthProgress / 0.18));
-        const scaleX = startScale + (1 - startScale) * widthProgress;
-        const rawHeight =
-          growth <= growthDistance
-            ? 4 + (viewport - 4) * growthProgress
-            : viewport + growth - growthDistance;
-        const height = Math.min(sectionHeight, rawHeight);
-        const left = ((1 - scaleX) / 2) * 100;
-        const right = left + (1 - lead) * scaleX * 100;
-        const bottom = Math.max(0, sectionHeight - height);
-
-        panel.style.setProperty("--panel-scale-x", String(scaleX));
-        panel.style.setProperty(
-          "--panel-scale-y",
-          String(height / sectionHeight)
-        );
-        panel.style.setProperty("--panel-clip-left", `${left}%`);
-        panel.style.setProperty("--panel-clip-right", `${right}%`);
-        panel.style.setProperty("--panel-clip-bottom", `${bottom}px`);
-
-        panel.classList.toggle("is-panel-open", bottom < 0.5 && scaleX > 0.999);
-
-        if (box.top <= viewport * 0.36) {
-          panel.classList.add("is-panel-revealed");
+      for (const section of sections) {
+        const { top } = section.getBoundingClientRect();
+        const offset = top + 1;
+        const distance = Math.abs(offset);
+        if (distance > 2 && distance <= 48 && Math.sign(offset) === direction) {
+          window.scrollBy({ top: offset, behavior: "smooth" });
+          return;
         }
       }
     }
 
     function updateScenes() {
       frame = 0;
-      const aboutTargeted = location.hash === "#about";
-      for (const panel of panels) {
-        const openOnArrival = aboutTargeted && panel.id === "about";
-        panel.classList.toggle(
-          "has-panel-motion",
-          !(reducedMotion.matches || openOnArrival)
-        );
-      }
-
       if (reducedMotion.matches) {
         return;
       }
 
       const viewport = window.innerHeight;
+      updatePanels(viewport);
       const progress = scenes.map((scene) => {
         const { top, height } = scene.getBoundingClientRect();
         if (scene.dataset.scrollScene === "statement") {
@@ -274,7 +250,6 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
         return Math.max(0, Math.min(1, value));
       });
 
-      updatePanels();
       for (const [index, scene] of scenes.entries()) {
         const property =
           scene.dataset.scrollScene === "statement"
@@ -290,19 +265,20 @@ const canonical = Astro.site && new URL(localUrl(language, page), Astro.site);
       }
     }
 
-    if (scenes.length || panels.length) {
+    if (scenes.length) {
       window.addEventListener("scroll", scheduleScenes, { passive: true });
+      if (sections.length) {
+        document.addEventListener("scrollend", alignNearbySection);
+      }
       window.addEventListener("resize", scheduleScenes);
-      window.addEventListener("hashchange", scheduleScenes);
       window.addEventListener("pageshow", scheduleScenes);
       reducedMotion.addEventListener("change", scheduleScenes);
       document.fonts.ready.then(scheduleScenes);
       window.addEventListener("load", scheduleScenes);
-      if ("ResizeObserver" in window) {
-        const panelObserver = new ResizeObserver(scheduleScenes);
-        for (const panel of panels) {
-          panelObserver.observe(panel);
-        }
+      const main = document.querySelector("main");
+      if (main && "ResizeObserver" in window) {
+        const layoutObserver = new ResizeObserver(scheduleScenes);
+        layoutObserver.observe(main);
       }
       updateScenes();
     }

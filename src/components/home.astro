@@ -70,25 +70,19 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
   </div>
 </section>
 
-<section
-  class="approach panel-reveal"
-  data-panel
-  data-scroll-scene
-  id="approach"
->
-  <div aria-hidden="true" class="panel-surface"></div>
+<section class="approach section-jump section-reveal" id="approach">
   <div class="frame">
     <h2 class="section-title panel-title">
-      <span class="panel-title-text">{t.approach}</span>
+      <span>{t.approach}</span>
     </h2>
     <div class="approach-inner">
       <div class="focus-list">
         {t.focus.map(({ title, text }, index) => (
           <details
-            data-panel-item
+            data-section-item
             name="focus"
             open={index === 0}
-            style={`--panel-delay:${200 + index * 70}ms`}
+            style={`--section-item-delay: ${index * 70}ms;`}
           >
             <summary>
               {title}
@@ -101,9 +95,9 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
       <div
         aria-hidden="true"
         class="approach-wordmark"
-        data-panel-item
+        data-section-item
         lang="en"
-        style="--panel-delay: 400ms;"
+        style="--section-item-delay: 140ms;"
       >
         <span>Front</span>
         <span>end<span class="accent">.</span></span>
@@ -112,7 +106,7 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
   </div>
 </section>
 
-<section class="frame work" data-scroll-scene id="work">
+<section class="frame work section-jump" data-scroll-scene id="work">
   <h2 class="section-title">{t.work}</h2>
   <article class="project" data-scroll-scene>
     <ProjectPlate language={language} />
@@ -154,22 +148,22 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
   </section>
 </section>
 
-<section class="about panel-reveal" data-panel data-scroll-scene id="about">
-  <div aria-hidden="true" class="panel-surface"></div>
+<section class="about section-jump section-reveal" id="about">
   <div class="frame about-inner">
     <div>
-      <p class="folio" data-panel-item style="--panel-delay: 0ms;">
+      <p class="folio">
         <span aria-hidden="true" class="folio-mark"></span>{t.location}
       </p>
       <h2 class="section-title panel-title">
-        <span class="panel-title-text">{t.about}</span>
+        <span>{t.about}</span>
       </h2>
-      <p class="about-copy" data-panel-item style="--panel-delay: 200ms;">
-        {t.aboutText}
-      </p>
+      <p class="about-copy" data-section-item>{t.aboutText}</p>
       <ul class="experience">
         {t.experience.map(({ date, employer, role }, index) => (
-          <li data-panel-item style={`--panel-delay:${400 + index * 70}ms`}>
+          <li
+            data-section-item
+            style={`--section-item-delay: ${(index + 1) * 70}ms;`}
+          >
             <span class="experience-date">{date}</span>
             <div>
               <strong>{employer}</strong>
@@ -181,9 +175,9 @@ const supportingWork = (["ravenlink", "ravencard", "pastifix"] as const).map(
     </div>
     <figure
       class="about-photo"
-      data-panel-item
       data-scroll-scene
-      style="--panel-delay: 600ms;"
+      data-section-item
+      style="--section-item-delay: 140ms;"
     >
       <div>
         <img
